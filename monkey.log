@@ -1,0 +1,930 @@
+  bash arg: -p
+  bash arg: com.nova.player
+  bash arg: --throttle
+  bash arg: 120
+  bash arg: -s
+  bash arg: 7
+  bash arg: --pct-touch
+  bash arg: 0
+  bash arg: --pct-motion
+  bash arg: 0
+  bash arg: --pct-pinchzoom
+  bash arg: 0
+  bash arg: --pct-trackball
+  bash arg: 0
+  bash arg: --pct-rotation
+  bash arg: 0
+  bash arg: --pct-syskeys
+  bash arg: 0
+  bash arg: --pct-appswitch
+  bash arg: 0
+  bash arg: --pct-flip
+  bash arg: 0
+  bash arg: --pct-anyevent
+  bash arg: 0
+  bash arg: --pct-nav
+  bash arg: 65
+  bash arg: --pct-majornav
+  bash arg: 35
+  bash arg: -v
+  bash arg: 180
+args: [-p, com.nova.player, --throttle, 120, -s, 7, --pct-touch, 0, --pct-motion, 0, --pct-pinchzoom, 0, --pct-trackball, 0, --pct-rotation, 0, --pct-syskeys, 0, --pct-appswitch, 0, --pct-flip, 0, --pct-anyevent, 0, --pct-nav, 65, --pct-majornav, 35, -v, 180]
+ arg: "-p"
+ arg: "com.nova.player"
+ arg: "--throttle"
+ arg: "120"
+ arg: "-s"
+ arg: "7"
+ arg: "--pct-touch"
+ arg: "0"
+ arg: "--pct-motion"
+ arg: "0"
+ arg: "--pct-pinchzoom"
+ arg: "0"
+ arg: "--pct-trackball"
+ arg: "0"
+ arg: "--pct-rotation"
+ arg: "0"
+ arg: "--pct-syskeys"
+ arg: "0"
+ arg: "--pct-appswitch"
+ arg: "0"
+ arg: "--pct-flip"
+ arg: "0"
+ arg: "--pct-anyevent"
+ arg: "0"
+ arg: "--pct-nav"
+ arg: "65"
+ arg: "--pct-majornav"
+ arg: "35"
+ arg: "-v"
+ arg: "180"
+data="com.nova.player"
+arg="--throttle" mCurArgData="null" mNextArg=3 argwas="--throttle" nextarg="120"
+data="120"
+data="7"
+arg="--pct-touch" mCurArgData="null" mNextArg=7 argwas="--pct-touch" nextarg="0"
+data="0"
+arg="--pct-motion" mCurArgData="null" mNextArg=9 argwas="--pct-motion" nextarg="0"
+data="0"
+arg="--pct-pinchzoom" mCurArgData="null" mNextArg=11 argwas="--pct-pinchzoom" nextarg="0"
+data="0"
+arg="--pct-trackball" mCurArgData="null" mNextArg=13 argwas="--pct-trackball" nextarg="0"
+data="0"
+arg="--pct-rotation" mCurArgData="null" mNextArg=15 argwas="--pct-rotation" nextarg="0"
+data="0"
+arg="--pct-syskeys" mCurArgData="null" mNextArg=17 argwas="--pct-syskeys" nextarg="0"
+data="0"
+arg="--pct-appswitch" mCurArgData="null" mNextArg=19 argwas="--pct-appswitch" nextarg="0"
+data="0"
+arg="--pct-flip" mCurArgData="null" mNextArg=21 argwas="--pct-flip" nextarg="0"
+data="0"
+arg="--pct-anyevent" mCurArgData="null" mNextArg=23 argwas="--pct-anyevent" nextarg="0"
+data="0"
+arg="--pct-nav" mCurArgData="null" mNextArg=25 argwas="--pct-nav" nextarg="65"
+data="65"
+arg="--pct-majornav" mCurArgData="null" mNextArg=27 argwas="--pct-majornav" nextarg="35"
+data="35"
+:Monkey: seed=7 count=180
+:AllowPackage: com.nova.player
+:IncludeCategory: android.intent.category.LAUNCHER
+:IncludeCategory: android.intent.category.MONKEY
+// Event percentages:
+//   0: -0.0%
+//   1: -0.0%
+//   2: -0.0%
+//   3: -0.0%
+//   4: -0.0%
+//   5: -0.0%
+//   6: 65.0%
+//   7: 35.0%
+//   8: -0.0%
+//   9: -0.0%
+//   10: -0.0%
+//   11: -0.0%
+:Switch: #Intent;action=android.intent.action.MAIN;category=android.intent.category.LAUNCHER;launchFlags=0x10200000;component=com.nova.player/.ui.MainActivity;end
+    // Allowing start of Intent { act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] cmp=com.nova.player/.ui.MainActivity } in package com.nova.player
+    // Allowing start of Intent { cmp=com.nova.player/.ui.SettingsActivity } in package com.nova.player
+    //[calendar_time:2026-11-29 22:16:44.638  system_uptime:263992]
+    // Sending event #100
+Events injected: 180
+:Sending rotation degree=0, persist=false
+:Dropped: keys=0 pointers=0 trackballs=0 flips=0 rotations=0
+## Network stats: elapsed time=12526ms (0ms mobile, 0ms wifi, 12526ms not connected)
+// Monkey finished
+  bash arg: -p
+  bash arg: com.nova.player
+  bash arg: --throttle
+  bash arg: 120
+  bash arg: -s
+  bash arg: 14
+  bash arg: --pct-touch
+  bash arg: 0
+  bash arg: --pct-motion
+  bash arg: 0
+  bash arg: --pct-pinchzoom
+  bash arg: 0
+  bash arg: --pct-trackball
+  bash arg: 0
+  bash arg: --pct-rotation
+  bash arg: 0
+  bash arg: --pct-syskeys
+  bash arg: 0
+  bash arg: --pct-appswitch
+  bash arg: 0
+  bash arg: --pct-flip
+  bash arg: 0
+  bash arg: --pct-anyevent
+  bash arg: 0
+  bash arg: --pct-nav
+  bash arg: 65
+  bash arg: --pct-majornav
+  bash arg: 35
+  bash arg: -v
+  bash arg: 180
+args: [-p, com.nova.player, --throttle, 120, -s, 14, --pct-touch, 0, --pct-motion, 0, --pct-pinchzoom, 0, --pct-trackball, 0, --pct-rotation, 0, --pct-syskeys, 0, --pct-appswitch, 0, --pct-flip, 0, --pct-anyevent, 0, --pct-nav, 65, --pct-majornav, 35, -v, 180]
+ arg: "-p"
+ arg: "com.nova.player"
+ arg: "--throttle"
+ arg: "120"
+ arg: "-s"
+ arg: "14"
+ arg: "--pct-touch"
+ arg: "0"
+ arg: "--pct-motion"
+ arg: "0"
+ arg: "--pct-pinchzoom"
+ arg: "0"
+ arg: "--pct-trackball"
+ arg: "0"
+ arg: "--pct-rotation"
+ arg: "0"
+ arg: "--pct-syskeys"
+ arg: "0"
+ arg: "--pct-appswitch"
+ arg: "0"
+ arg: "--pct-flip"
+ arg: "0"
+ arg: "--pct-anyevent"
+ arg: "0"
+ arg: "--pct-nav"
+ arg: "65"
+ arg: "--pct-majornav"
+ arg: "35"
+ arg: "-v"
+ arg: "180"
+data="com.nova.player"
+arg="--throttle" mCurArgData="null" mNextArg=3 argwas="--throttle" nextarg="120"
+data="120"
+data="14"
+arg="--pct-touch" mCurArgData="null" mNextArg=7 argwas="--pct-touch" nextarg="0"
+data="0"
+arg="--pct-motion" mCurArgData="null" mNextArg=9 argwas="--pct-motion" nextarg="0"
+data="0"
+arg="--pct-pinchzoom" mCurArgData="null" mNextArg=11 argwas="--pct-pinchzoom" nextarg="0"
+data="0"
+arg="--pct-trackball" mCurArgData="null" mNextArg=13 argwas="--pct-trackball" nextarg="0"
+data="0"
+arg="--pct-rotation" mCurArgData="null" mNextArg=15 argwas="--pct-rotation" nextarg="0"
+data="0"
+arg="--pct-syskeys" mCurArgData="null" mNextArg=17 argwas="--pct-syskeys" nextarg="0"
+data="0"
+arg="--pct-appswitch" mCurArgData="null" mNextArg=19 argwas="--pct-appswitch" nextarg="0"
+data="0"
+arg="--pct-flip" mCurArgData="null" mNextArg=21 argwas="--pct-flip" nextarg="0"
+data="0"
+arg="--pct-anyevent" mCurArgData="null" mNextArg=23 argwas="--pct-anyevent" nextarg="0"
+data="0"
+arg="--pct-nav" mCurArgData="null" mNextArg=25 argwas="--pct-nav" nextarg="65"
+data="65"
+arg="--pct-majornav" mCurArgData="null" mNextArg=27 argwas="--pct-majornav" nextarg="35"
+data="35"
+:Monkey: seed=14 count=180
+:AllowPackage: com.nova.player
+:IncludeCategory: android.intent.category.LAUNCHER
+:IncludeCategory: android.intent.category.MONKEY
+// Event percentages:
+//   0: -0.0%
+//   1: -0.0%
+//   2: -0.0%
+//   3: -0.0%
+//   4: -0.0%
+//   5: -0.0%
+//   6: 65.0%
+//   7: 35.0%
+//   8: -0.0%
+//   9: -0.0%
+//   10: -0.0%
+//   11: -0.0%
+:Switch: #Intent;action=android.intent.action.MAIN;category=android.intent.category.LAUNCHER;launchFlags=0x10200000;component=com.nova.player/.ui.MainActivity;end
+    // Allowing start of Intent { act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] cmp=com.nova.player/.ui.MainActivity } in package com.nova.player
+    // Allowing start of Intent { cmp=com.nova.player/.ui.BrowseActivity } in package com.nova.player
+    // Allowing start of Intent { cmp=com.nova.player/.ui.PlayerActivity } in package com.nova.player
+    //[calendar_time:2026-11-29 22:17:04.450  system_uptime:283803]
+    // Sending event #100
+Events injected: 180
+:Sending rotation degree=0, persist=false
+:Dropped: keys=0 pointers=0 trackballs=0 flips=0 rotations=0
+## Network stats: elapsed time=17793ms (0ms mobile, 0ms wifi, 17793ms not connected)
+// Monkey finished
+  bash arg: -p
+  bash arg: com.nova.player
+  bash arg: --throttle
+  bash arg: 120
+  bash arg: -s
+  bash arg: 21
+  bash arg: --pct-touch
+  bash arg: 0
+  bash arg: --pct-motion
+  bash arg: 0
+  bash arg: --pct-pinchzoom
+  bash arg: 0
+  bash arg: --pct-trackball
+  bash arg: 0
+  bash arg: --pct-rotation
+  bash arg: 0
+  bash arg: --pct-syskeys
+  bash arg: 0
+  bash arg: --pct-appswitch
+  bash arg: 0
+  bash arg: --pct-flip
+  bash arg: 0
+  bash arg: --pct-anyevent
+  bash arg: 0
+  bash arg: --pct-nav
+  bash arg: 65
+  bash arg: --pct-majornav
+  bash arg: 35
+  bash arg: -v
+  bash arg: 180
+args: [-p, com.nova.player, --throttle, 120, -s, 21, --pct-touch, 0, --pct-motion, 0, --pct-pinchzoom, 0, --pct-trackball, 0, --pct-rotation, 0, --pct-syskeys, 0, --pct-appswitch, 0, --pct-flip, 0, --pct-anyevent, 0, --pct-nav, 65, --pct-majornav, 35, -v, 180]
+ arg: "-p"
+ arg: "com.nova.player"
+ arg: "--throttle"
+ arg: "120"
+ arg: "-s"
+ arg: "21"
+ arg: "--pct-touch"
+ arg: "0"
+ arg: "--pct-motion"
+ arg: "0"
+ arg: "--pct-pinchzoom"
+ arg: "0"
+ arg: "--pct-trackball"
+ arg: "0"
+ arg: "--pct-rotation"
+ arg: "0"
+ arg: "--pct-syskeys"
+ arg: "0"
+ arg: "--pct-appswitch"
+ arg: "0"
+ arg: "--pct-flip"
+ arg: "0"
+ arg: "--pct-anyevent"
+ arg: "0"
+ arg: "--pct-nav"
+ arg: "65"
+ arg: "--pct-majornav"
+ arg: "35"
+ arg: "-v"
+ arg: "180"
+data="com.nova.player"
+arg="--throttle" mCurArgData="null" mNextArg=3 argwas="--throttle" nextarg="120"
+data="120"
+data="21"
+arg="--pct-touch" mCurArgData="null" mNextArg=7 argwas="--pct-touch" nextarg="0"
+data="0"
+arg="--pct-motion" mCurArgData="null" mNextArg=9 argwas="--pct-motion" nextarg="0"
+data="0"
+arg="--pct-pinchzoom" mCurArgData="null" mNextArg=11 argwas="--pct-pinchzoom" nextarg="0"
+data="0"
+arg="--pct-trackball" mCurArgData="null" mNextArg=13 argwas="--pct-trackball" nextarg="0"
+data="0"
+arg="--pct-rotation" mCurArgData="null" mNextArg=15 argwas="--pct-rotation" nextarg="0"
+data="0"
+arg="--pct-syskeys" mCurArgData="null" mNextArg=17 argwas="--pct-syskeys" nextarg="0"
+data="0"
+arg="--pct-appswitch" mCurArgData="null" mNextArg=19 argwas="--pct-appswitch" nextarg="0"
+data="0"
+arg="--pct-flip" mCurArgData="null" mNextArg=21 argwas="--pct-flip" nextarg="0"
+data="0"
+arg="--pct-anyevent" mCurArgData="null" mNextArg=23 argwas="--pct-anyevent" nextarg="0"
+data="0"
+arg="--pct-nav" mCurArgData="null" mNextArg=25 argwas="--pct-nav" nextarg="65"
+data="65"
+arg="--pct-majornav" mCurArgData="null" mNextArg=27 argwas="--pct-majornav" nextarg="35"
+data="35"
+:Monkey: seed=21 count=180
+:AllowPackage: com.nova.player
+:IncludeCategory: android.intent.category.LAUNCHER
+:IncludeCategory: android.intent.category.MONKEY
+// Event percentages:
+//   0: -0.0%
+//   1: -0.0%
+//   2: -0.0%
+//   3: -0.0%
+//   4: -0.0%
+//   5: -0.0%
+//   6: 65.0%
+//   7: 35.0%
+//   8: -0.0%
+//   9: -0.0%
+//   10: -0.0%
+//   11: -0.0%
+:Switch: #Intent;action=android.intent.action.MAIN;category=android.intent.category.LAUNCHER;launchFlags=0x10200000;component=com.nova.player/.ui.MainActivity;end
+    // Allowing start of Intent { act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] cmp=com.nova.player/.ui.MainActivity } in package com.nova.player
+    // Allowing start of Intent { cmp=com.nova.player/.ui.SettingsActivity } in package com.nova.player
+    //[calendar_time:2026-11-29 22:17:27.311  system_uptime:306663]
+    // Sending event #100
+Events injected: 180
+:Sending rotation degree=0, persist=false
+:Dropped: keys=0 pointers=0 trackballs=0 flips=0 rotations=0
+## Network stats: elapsed time=13613ms (0ms mobile, 0ms wifi, 13613ms not connected)
+// Monkey finished
+  bash arg: -p
+  bash arg: com.nova.player
+  bash arg: --throttle
+  bash arg: 120
+  bash arg: -s
+  bash arg: 28
+  bash arg: --pct-touch
+  bash arg: 0
+  bash arg: --pct-motion
+  bash arg: 0
+  bash arg: --pct-pinchzoom
+  bash arg: 0
+  bash arg: --pct-trackball
+  bash arg: 0
+  bash arg: --pct-rotation
+  bash arg: 0
+  bash arg: --pct-syskeys
+  bash arg: 0
+  bash arg: --pct-appswitch
+  bash arg: 0
+  bash arg: --pct-flip
+  bash arg: 0
+  bash arg: --pct-anyevent
+  bash arg: 0
+  bash arg: --pct-nav
+  bash arg: 65
+  bash arg: --pct-majornav
+  bash arg: 35
+  bash arg: -v
+  bash arg: 180
+args: [-p, com.nova.player, --throttle, 120, -s, 28, --pct-touch, 0, --pct-motion, 0, --pct-pinchzoom, 0, --pct-trackball, 0, --pct-rotation, 0, --pct-syskeys, 0, --pct-appswitch, 0, --pct-flip, 0, --pct-anyevent, 0, --pct-nav, 65, --pct-majornav, 35, -v, 180]
+ arg: "-p"
+ arg: "com.nova.player"
+ arg: "--throttle"
+ arg: "120"
+ arg: "-s"
+ arg: "28"
+ arg: "--pct-touch"
+ arg: "0"
+ arg: "--pct-motion"
+ arg: "0"
+ arg: "--pct-pinchzoom"
+ arg: "0"
+ arg: "--pct-trackball"
+ arg: "0"
+ arg: "--pct-rotation"
+ arg: "0"
+ arg: "--pct-syskeys"
+ arg: "0"
+ arg: "--pct-appswitch"
+ arg: "0"
+ arg: "--pct-flip"
+ arg: "0"
+ arg: "--pct-anyevent"
+ arg: "0"
+ arg: "--pct-nav"
+ arg: "65"
+ arg: "--pct-majornav"
+ arg: "35"
+ arg: "-v"
+ arg: "180"
+data="com.nova.player"
+arg="--throttle" mCurArgData="null" mNextArg=3 argwas="--throttle" nextarg="120"
+data="120"
+data="28"
+arg="--pct-touch" mCurArgData="null" mNextArg=7 argwas="--pct-touch" nextarg="0"
+data="0"
+arg="--pct-motion" mCurArgData="null" mNextArg=9 argwas="--pct-motion" nextarg="0"
+data="0"
+arg="--pct-pinchzoom" mCurArgData="null" mNextArg=11 argwas="--pct-pinchzoom" nextarg="0"
+data="0"
+arg="--pct-trackball" mCurArgData="null" mNextArg=13 argwas="--pct-trackball" nextarg="0"
+data="0"
+arg="--pct-rotation" mCurArgData="null" mNextArg=15 argwas="--pct-rotation" nextarg="0"
+data="0"
+arg="--pct-syskeys" mCurArgData="null" mNextArg=17 argwas="--pct-syskeys" nextarg="0"
+data="0"
+arg="--pct-appswitch" mCurArgData="null" mNextArg=19 argwas="--pct-appswitch" nextarg="0"
+data="0"
+arg="--pct-flip" mCurArgData="null" mNextArg=21 argwas="--pct-flip" nextarg="0"
+data="0"
+arg="--pct-anyevent" mCurArgData="null" mNextArg=23 argwas="--pct-anyevent" nextarg="0"
+data="0"
+arg="--pct-nav" mCurArgData="null" mNextArg=25 argwas="--pct-nav" nextarg="65"
+data="65"
+arg="--pct-majornav" mCurArgData="null" mNextArg=27 argwas="--pct-majornav" nextarg="35"
+data="35"
+:Monkey: seed=28 count=180
+:AllowPackage: com.nova.player
+:IncludeCategory: android.intent.category.LAUNCHER
+:IncludeCategory: android.intent.category.MONKEY
+// Event percentages:
+//   0: -0.0%
+//   1: -0.0%
+//   2: -0.0%
+//   3: -0.0%
+//   4: -0.0%
+//   5: -0.0%
+//   6: 65.0%
+//   7: 35.0%
+//   8: -0.0%
+//   9: -0.0%
+//   10: -0.0%
+//   11: -0.0%
+:Switch: #Intent;action=android.intent.action.MAIN;category=android.intent.category.LAUNCHER;launchFlags=0x10200000;component=com.nova.player/.ui.MainActivity;end
+    // Allowing start of Intent { act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] cmp=com.nova.player/.ui.MainActivity } in package com.nova.player
+    // Allowing start of Intent { cmp=com.nova.player/.ui.BrowseActivity } in package com.nova.player
+    //[calendar_time:2026-11-29 22:17:50.083  system_uptime:329438]
+    // Sending event #100
+Events injected: 180
+:Sending rotation degree=0, persist=false
+:Dropped: keys=0 pointers=0 trackballs=0 flips=0 rotations=0
+## Network stats: elapsed time=16741ms (0ms mobile, 0ms wifi, 16741ms not connected)
+// Monkey finished
+  bash arg: -p
+  bash arg: com.nova.player
+  bash arg: --throttle
+  bash arg: 120
+  bash arg: -s
+  bash arg: 35
+  bash arg: --pct-touch
+  bash arg: 0
+  bash arg: --pct-motion
+  bash arg: 0
+  bash arg: --pct-pinchzoom
+  bash arg: 0
+  bash arg: --pct-trackball
+  bash arg: 0
+  bash arg: --pct-rotation
+  bash arg: 0
+  bash arg: --pct-syskeys
+  bash arg: 0
+  bash arg: --pct-appswitch
+  bash arg: 0
+  bash arg: --pct-flip
+  bash arg: 0
+  bash arg: --pct-anyevent
+  bash arg: 0
+  bash arg: --pct-nav
+  bash arg: 65
+  bash arg: --pct-majornav
+  bash arg: 35
+  bash arg: -v
+  bash arg: 180
+args: [-p, com.nova.player, --throttle, 120, -s, 35, --pct-touch, 0, --pct-motion, 0, --pct-pinchzoom, 0, --pct-trackball, 0, --pct-rotation, 0, --pct-syskeys, 0, --pct-appswitch, 0, --pct-flip, 0, --pct-anyevent, 0, --pct-nav, 65, --pct-majornav, 35, -v, 180]
+ arg: "-p"
+ arg: "com.nova.player"
+ arg: "--throttle"
+ arg: "120"
+ arg: "-s"
+ arg: "35"
+ arg: "--pct-touch"
+ arg: "0"
+ arg: "--pct-motion"
+ arg: "0"
+ arg: "--pct-pinchzoom"
+ arg: "0"
+ arg: "--pct-trackball"
+ arg: "0"
+ arg: "--pct-rotation"
+ arg: "0"
+ arg: "--pct-syskeys"
+ arg: "0"
+ arg: "--pct-appswitch"
+ arg: "0"
+ arg: "--pct-flip"
+ arg: "0"
+ arg: "--pct-anyevent"
+ arg: "0"
+ arg: "--pct-nav"
+ arg: "65"
+ arg: "--pct-majornav"
+ arg: "35"
+ arg: "-v"
+ arg: "180"
+data="com.nova.player"
+arg="--throttle" mCurArgData="null" mNextArg=3 argwas="--throttle" nextarg="120"
+data="120"
+data="35"
+arg="--pct-touch" mCurArgData="null" mNextArg=7 argwas="--pct-touch" nextarg="0"
+data="0"
+arg="--pct-motion" mCurArgData="null" mNextArg=9 argwas="--pct-motion" nextarg="0"
+data="0"
+arg="--pct-pinchzoom" mCurArgData="null" mNextArg=11 argwas="--pct-pinchzoom" nextarg="0"
+data="0"
+arg="--pct-trackball" mCurArgData="null" mNextArg=13 argwas="--pct-trackball" nextarg="0"
+data="0"
+arg="--pct-rotation" mCurArgData="null" mNextArg=15 argwas="--pct-rotation" nextarg="0"
+data="0"
+arg="--pct-syskeys" mCurArgData="null" mNextArg=17 argwas="--pct-syskeys" nextarg="0"
+data="0"
+arg="--pct-appswitch" mCurArgData="null" mNextArg=19 argwas="--pct-appswitch" nextarg="0"
+data="0"
+arg="--pct-flip" mCurArgData="null" mNextArg=21 argwas="--pct-flip" nextarg="0"
+data="0"
+arg="--pct-anyevent" mCurArgData="null" mNextArg=23 argwas="--pct-anyevent" nextarg="0"
+data="0"
+arg="--pct-nav" mCurArgData="null" mNextArg=25 argwas="--pct-nav" nextarg="65"
+data="65"
+arg="--pct-majornav" mCurArgData="null" mNextArg=27 argwas="--pct-majornav" nextarg="35"
+data="35"
+:Monkey: seed=35 count=180
+:AllowPackage: com.nova.player
+:IncludeCategory: android.intent.category.LAUNCHER
+:IncludeCategory: android.intent.category.MONKEY
+// Event percentages:
+//   0: -0.0%
+//   1: -0.0%
+//   2: -0.0%
+//   3: -0.0%
+//   4: -0.0%
+//   5: -0.0%
+//   6: 65.0%
+//   7: 35.0%
+//   8: -0.0%
+//   9: -0.0%
+//   10: -0.0%
+//   11: -0.0%
+:Switch: #Intent;action=android.intent.action.MAIN;category=android.intent.category.LAUNCHER;launchFlags=0x10200000;component=com.nova.player/.ui.MainActivity;end
+    // Allowing start of Intent { act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] cmp=com.nova.player/.ui.MainActivity } in package com.nova.player
+    // Allowing start of Intent { cmp=com.nova.player/.ui.PlaylistActivity } in package com.nova.player
+    // activityResuming(com.nova.player)
+    // Allowing start of Intent { cmp=com.nova.player/.ui.BrowseActivity } in package com.nova.player
+    //[calendar_time:2026-11-29 22:18:10.241  system_uptime:349594]
+    // Sending event #100
+    // Rejecting start of Intent { cmp=com.google.android.inputmethod.latin/com.google.android.libraries.inputmethod.permissions.PermissionsActivity } in package com.google.android.inputmethod.latin
+Events injected: 180
+:Sending rotation degree=0, persist=false
+:Dropped: keys=0 pointers=0 trackballs=0 flips=0 rotations=0
+## Network stats: elapsed time=14031ms (0ms mobile, 0ms wifi, 14031ms not connected)
+// Monkey finished
+  bash arg: -p
+  bash arg: com.nova.player
+  bash arg: --throttle
+  bash arg: 120
+  bash arg: -s
+  bash arg: 42
+  bash arg: --pct-touch
+  bash arg: 0
+  bash arg: --pct-motion
+  bash arg: 0
+  bash arg: --pct-pinchzoom
+  bash arg: 0
+  bash arg: --pct-trackball
+  bash arg: 0
+  bash arg: --pct-rotation
+  bash arg: 0
+  bash arg: --pct-syskeys
+  bash arg: 0
+  bash arg: --pct-appswitch
+  bash arg: 0
+  bash arg: --pct-flip
+  bash arg: 0
+  bash arg: --pct-anyevent
+  bash arg: 0
+  bash arg: --pct-nav
+  bash arg: 65
+  bash arg: --pct-majornav
+  bash arg: 35
+  bash arg: -v
+  bash arg: 180
+args: [-p, com.nova.player, --throttle, 120, -s, 42, --pct-touch, 0, --pct-motion, 0, --pct-pinchzoom, 0, --pct-trackball, 0, --pct-rotation, 0, --pct-syskeys, 0, --pct-appswitch, 0, --pct-flip, 0, --pct-anyevent, 0, --pct-nav, 65, --pct-majornav, 35, -v, 180]
+ arg: "-p"
+ arg: "com.nova.player"
+ arg: "--throttle"
+ arg: "120"
+ arg: "-s"
+ arg: "42"
+ arg: "--pct-touch"
+ arg: "0"
+ arg: "--pct-motion"
+ arg: "0"
+ arg: "--pct-pinchzoom"
+ arg: "0"
+ arg: "--pct-trackball"
+ arg: "0"
+ arg: "--pct-rotation"
+ arg: "0"
+ arg: "--pct-syskeys"
+ arg: "0"
+ arg: "--pct-appswitch"
+ arg: "0"
+ arg: "--pct-flip"
+ arg: "0"
+ arg: "--pct-anyevent"
+ arg: "0"
+ arg: "--pct-nav"
+ arg: "65"
+ arg: "--pct-majornav"
+ arg: "35"
+ arg: "-v"
+ arg: "180"
+data="com.nova.player"
+arg="--throttle" mCurArgData="null" mNextArg=3 argwas="--throttle" nextarg="120"
+data="120"
+data="42"
+arg="--pct-touch" mCurArgData="null" mNextArg=7 argwas="--pct-touch" nextarg="0"
+data="0"
+arg="--pct-motion" mCurArgData="null" mNextArg=9 argwas="--pct-motion" nextarg="0"
+data="0"
+arg="--pct-pinchzoom" mCurArgData="null" mNextArg=11 argwas="--pct-pinchzoom" nextarg="0"
+data="0"
+arg="--pct-trackball" mCurArgData="null" mNextArg=13 argwas="--pct-trackball" nextarg="0"
+data="0"
+arg="--pct-rotation" mCurArgData="null" mNextArg=15 argwas="--pct-rotation" nextarg="0"
+data="0"
+arg="--pct-syskeys" mCurArgData="null" mNextArg=17 argwas="--pct-syskeys" nextarg="0"
+data="0"
+arg="--pct-appswitch" mCurArgData="null" mNextArg=19 argwas="--pct-appswitch" nextarg="0"
+data="0"
+arg="--pct-flip" mCurArgData="null" mNextArg=21 argwas="--pct-flip" nextarg="0"
+data="0"
+arg="--pct-anyevent" mCurArgData="null" mNextArg=23 argwas="--pct-anyevent" nextarg="0"
+data="0"
+arg="--pct-nav" mCurArgData="null" mNextArg=25 argwas="--pct-nav" nextarg="65"
+data="65"
+arg="--pct-majornav" mCurArgData="null" mNextArg=27 argwas="--pct-majornav" nextarg="35"
+data="35"
+:Monkey: seed=42 count=180
+:AllowPackage: com.nova.player
+:IncludeCategory: android.intent.category.LAUNCHER
+:IncludeCategory: android.intent.category.MONKEY
+// Event percentages:
+//   0: -0.0%
+//   1: -0.0%
+//   2: -0.0%
+//   3: -0.0%
+//   4: -0.0%
+//   5: -0.0%
+//   6: 65.0%
+//   7: 35.0%
+//   8: -0.0%
+//   9: -0.0%
+//   10: -0.0%
+//   11: -0.0%
+:Switch: #Intent;action=android.intent.action.MAIN;category=android.intent.category.LAUNCHER;launchFlags=0x10200000;component=com.nova.player/.ui.MainActivity;end
+    // Allowing start of Intent { act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] cmp=com.nova.player/.ui.MainActivity } in package com.nova.player
+    // Allowing start of Intent { cmp=com.nova.player/.ui.PlaylistActivity } in package com.nova.player
+    // activityResuming(com.nova.player)
+    // Allowing start of Intent { cmp=com.nova.player/.ui.PlaylistActivity } in package com.nova.player
+    // activityResuming(com.nova.player)
+    // Allowing start of Intent { cmp=com.nova.player/.ui.BrowseActivity } in package com.nova.player
+    //[calendar_time:2026-11-29 22:18:29.480  system_uptime:368835]
+    // Sending event #100
+Events injected: 180
+:Sending rotation degree=0, persist=false
+:Dropped: keys=0 pointers=0 trackballs=0 flips=0 rotations=0
+## Network stats: elapsed time=13581ms (0ms mobile, 0ms wifi, 13581ms not connected)
+// Monkey finished
+  bash arg: -p
+  bash arg: com.nova.player
+  bash arg: --throttle
+  bash arg: 120
+  bash arg: -s
+  bash arg: 49
+  bash arg: --pct-touch
+  bash arg: 0
+  bash arg: --pct-motion
+  bash arg: 0
+  bash arg: --pct-pinchzoom
+  bash arg: 0
+  bash arg: --pct-trackball
+  bash arg: 0
+  bash arg: --pct-rotation
+  bash arg: 0
+  bash arg: --pct-syskeys
+  bash arg: 0
+  bash arg: --pct-appswitch
+  bash arg: 0
+  bash arg: --pct-flip
+  bash arg: 0
+  bash arg: --pct-anyevent
+  bash arg: 0
+  bash arg: --pct-nav
+  bash arg: 65
+  bash arg: --pct-majornav
+  bash arg: 35
+  bash arg: -v
+  bash arg: 180
+args: [-p, com.nova.player, --throttle, 120, -s, 49, --pct-touch, 0, --pct-motion, 0, --pct-pinchzoom, 0, --pct-trackball, 0, --pct-rotation, 0, --pct-syskeys, 0, --pct-appswitch, 0, --pct-flip, 0, --pct-anyevent, 0, --pct-nav, 65, --pct-majornav, 35, -v, 180]
+ arg: "-p"
+ arg: "com.nova.player"
+ arg: "--throttle"
+ arg: "120"
+ arg: "-s"
+ arg: "49"
+ arg: "--pct-touch"
+ arg: "0"
+ arg: "--pct-motion"
+ arg: "0"
+ arg: "--pct-pinchzoom"
+ arg: "0"
+ arg: "--pct-trackball"
+ arg: "0"
+ arg: "--pct-rotation"
+ arg: "0"
+ arg: "--pct-syskeys"
+ arg: "0"
+ arg: "--pct-appswitch"
+ arg: "0"
+ arg: "--pct-flip"
+ arg: "0"
+ arg: "--pct-anyevent"
+ arg: "0"
+ arg: "--pct-nav"
+ arg: "65"
+ arg: "--pct-majornav"
+ arg: "35"
+ arg: "-v"
+ arg: "180"
+data="com.nova.player"
+arg="--throttle" mCurArgData="null" mNextArg=3 argwas="--throttle" nextarg="120"
+data="120"
+data="49"
+arg="--pct-touch" mCurArgData="null" mNextArg=7 argwas="--pct-touch" nextarg="0"
+data="0"
+arg="--pct-motion" mCurArgData="null" mNextArg=9 argwas="--pct-motion" nextarg="0"
+data="0"
+arg="--pct-pinchzoom" mCurArgData="null" mNextArg=11 argwas="--pct-pinchzoom" nextarg="0"
+data="0"
+arg="--pct-trackball" mCurArgData="null" mNextArg=13 argwas="--pct-trackball" nextarg="0"
+data="0"
+arg="--pct-rotation" mCurArgData="null" mNextArg=15 argwas="--pct-rotation" nextarg="0"
+data="0"
+arg="--pct-syskeys" mCurArgData="null" mNextArg=17 argwas="--pct-syskeys" nextarg="0"
+data="0"
+arg="--pct-appswitch" mCurArgData="null" mNextArg=19 argwas="--pct-appswitch" nextarg="0"
+data="0"
+arg="--pct-flip" mCurArgData="null" mNextArg=21 argwas="--pct-flip" nextarg="0"
+data="0"
+arg="--pct-anyevent" mCurArgData="null" mNextArg=23 argwas="--pct-anyevent" nextarg="0"
+data="0"
+arg="--pct-nav" mCurArgData="null" mNextArg=25 argwas="--pct-nav" nextarg="65"
+data="65"
+arg="--pct-majornav" mCurArgData="null" mNextArg=27 argwas="--pct-majornav" nextarg="35"
+data="35"
+:Monkey: seed=49 count=180
+:AllowPackage: com.nova.player
+:IncludeCategory: android.intent.category.LAUNCHER
+:IncludeCategory: android.intent.category.MONKEY
+// Event percentages:
+//   0: -0.0%
+//   1: -0.0%
+//   2: -0.0%
+//   3: -0.0%
+//   4: -0.0%
+//   5: -0.0%
+//   6: 65.0%
+//   7: 35.0%
+//   8: -0.0%
+//   9: -0.0%
+//   10: -0.0%
+//   11: -0.0%
+:Switch: #Intent;action=android.intent.action.MAIN;category=android.intent.category.LAUNCHER;launchFlags=0x10200000;component=com.nova.player/.ui.MainActivity;end
+    // Allowing start of Intent { act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] cmp=com.nova.player/.ui.MainActivity } in package com.nova.player
+    // Allowing start of Intent { cmp=com.nova.player/.ui.PlaylistActivity } in package com.nova.player
+    // activityResuming(com.nova.player)
+    // Allowing start of Intent { cmp=com.nova.player/.ui.PlaylistActivity } in package com.nova.player
+    // activityResuming(com.nova.player)
+    // Allowing start of Intent { cmp=com.nova.player/.ui.BrowseActivity } in package com.nova.player
+    // Allowing start of Intent { cmp=com.nova.player/.ui.DetailActivity } in package com.nova.player
+    // Allowing start of Intent { cmp=com.nova.player/.ui.PlayerActivity } in package com.nova.player
+    //[calendar_time:2026-11-29 22:18:49.749  system_uptime:389101]
+    // Sending event #100
+Events injected: 180
+:Sending rotation degree=0, persist=false
+:Dropped: keys=0 pointers=0 trackballs=0 flips=0 rotations=0
+## Network stats: elapsed time=17903ms (0ms mobile, 0ms wifi, 17903ms not connected)
+// Monkey finished
+  bash arg: -p
+  bash arg: com.nova.player
+  bash arg: --throttle
+  bash arg: 120
+  bash arg: -s
+  bash arg: 56
+  bash arg: --pct-touch
+  bash arg: 0
+  bash arg: --pct-motion
+  bash arg: 0
+  bash arg: --pct-pinchzoom
+  bash arg: 0
+  bash arg: --pct-trackball
+  bash arg: 0
+  bash arg: --pct-rotation
+  bash arg: 0
+  bash arg: --pct-syskeys
+  bash arg: 0
+  bash arg: --pct-appswitch
+  bash arg: 0
+  bash arg: --pct-flip
+  bash arg: 0
+  bash arg: --pct-anyevent
+  bash arg: 0
+  bash arg: --pct-nav
+  bash arg: 65
+  bash arg: --pct-majornav
+  bash arg: 35
+  bash arg: -v
+  bash arg: 180
+args: [-p, com.nova.player, --throttle, 120, -s, 56, --pct-touch, 0, --pct-motion, 0, --pct-pinchzoom, 0, --pct-trackball, 0, --pct-rotation, 0, --pct-syskeys, 0, --pct-appswitch, 0, --pct-flip, 0, --pct-anyevent, 0, --pct-nav, 65, --pct-majornav, 35, -v, 180]
+ arg: "-p"
+ arg: "com.nova.player"
+ arg: "--throttle"
+ arg: "120"
+ arg: "-s"
+ arg: "56"
+ arg: "--pct-touch"
+ arg: "0"
+ arg: "--pct-motion"
+ arg: "0"
+ arg: "--pct-pinchzoom"
+ arg: "0"
+ arg: "--pct-trackball"
+ arg: "0"
+ arg: "--pct-rotation"
+ arg: "0"
+ arg: "--pct-syskeys"
+ arg: "0"
+ arg: "--pct-appswitch"
+ arg: "0"
+ arg: "--pct-flip"
+ arg: "0"
+ arg: "--pct-anyevent"
+ arg: "0"
+ arg: "--pct-nav"
+ arg: "65"
+ arg: "--pct-majornav"
+ arg: "35"
+ arg: "-v"
+ arg: "180"
+data="com.nova.player"
+arg="--throttle" mCurArgData="null" mNextArg=3 argwas="--throttle" nextarg="120"
+data="120"
+data="56"
+arg="--pct-touch" mCurArgData="null" mNextArg=7 argwas="--pct-touch" nextarg="0"
+data="0"
+arg="--pct-motion" mCurArgData="null" mNextArg=9 argwas="--pct-motion" nextarg="0"
+data="0"
+arg="--pct-pinchzoom" mCurArgData="null" mNextArg=11 argwas="--pct-pinchzoom" nextarg="0"
+data="0"
+arg="--pct-trackball" mCurArgData="null" mNextArg=13 argwas="--pct-trackball" nextarg="0"
+data="0"
+arg="--pct-rotation" mCurArgData="null" mNextArg=15 argwas="--pct-rotation" nextarg="0"
+data="0"
+arg="--pct-syskeys" mCurArgData="null" mNextArg=17 argwas="--pct-syskeys" nextarg="0"
+data="0"
+arg="--pct-appswitch" mCurArgData="null" mNextArg=19 argwas="--pct-appswitch" nextarg="0"
+data="0"
+arg="--pct-flip" mCurArgData="null" mNextArg=21 argwas="--pct-flip" nextarg="0"
+data="0"
+arg="--pct-anyevent" mCurArgData="null" mNextArg=23 argwas="--pct-anyevent" nextarg="0"
+data="0"
+arg="--pct-nav" mCurArgData="null" mNextArg=25 argwas="--pct-nav" nextarg="65"
+data="65"
+arg="--pct-majornav" mCurArgData="null" mNextArg=27 argwas="--pct-majornav" nextarg="35"
+data="35"
+:Monkey: seed=56 count=180
+:AllowPackage: com.nova.player
+:IncludeCategory: android.intent.category.LAUNCHER
+:IncludeCategory: android.intent.category.MONKEY
+// Event percentages:
+//   0: -0.0%
+//   1: -0.0%
+//   2: -0.0%
+//   3: -0.0%
+//   4: -0.0%
+//   5: -0.0%
+//   6: 65.0%
+//   7: 35.0%
+//   8: -0.0%
+//   9: -0.0%
+//   10: -0.0%
+//   11: -0.0%
+:Switch: #Intent;action=android.intent.action.MAIN;category=android.intent.category.LAUNCHER;launchFlags=0x10200000;component=com.nova.player/.ui.MainActivity;end
+    // Allowing start of Intent { act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] cmp=com.nova.player/.ui.MainActivity } in package com.nova.player
+    // Allowing start of Intent { cmp=com.nova.player/.ui.PlaylistActivity } in package com.nova.player
+    // activityResuming(com.nova.player)
+    // Allowing start of Intent { cmp=com.nova.player/.ui.PlaylistActivity } in package com.nova.player
+    // activityResuming(com.nova.player)
+    // Allowing start of Intent { cmp=com.nova.player/.ui.SettingsActivity } in package com.nova.player
+    //[calendar_time:2026-11-29 22:19:11.225  system_uptime:410577]
+    // Sending event #100
+Events injected: 180
+:Sending rotation degree=0, persist=false
+:Dropped: keys=0 pointers=0 trackballs=0 flips=0 rotations=0
+## Network stats: elapsed time=13555ms (0ms mobile, 0ms wifi, 13555ms not connected)
+// Monkey finished

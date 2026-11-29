@@ -1,0 +1,23 @@
+#EXTM3U
+#EXTINF:-1 tvg-logo="http://10.0.2.2:8899/img/logo/1.png" group-title="Upload",Upload-Sender 1
+http://10.0.2.2:8899/media/hls/index.m3u8?u=1
+#EXTINF:-1 tvg-logo="http://10.0.2.2:8899/img/logo/2.png" group-title="Upload",Upload-Sender 2
+http://10.0.2.2:8899/media/hls/index.m3u8?u=2
+#EXTINF:-1 tvg-logo="http://10.0.2.2:8899/img/logo/3.png" group-title="Upload",Upload-Sender 3
+http://10.0.2.2:8899/media/hls/index.m3u8?u=3
+#EXTINF:-1 tvg-logo="http://10.0.2.2:8899/img/logo/4.png" group-title="Upload",Upload-Sender 4
+http://10.0.2.2:8899/media/hls/index.m3u8?u=4
+#EXTINF:-1 tvg-logo="http://10.0.2.2:8899/img/logo/5.png" group-title="Upload",Upload-Sender 5
+http://10.0.2.2:8899/media/hls/index.m3u8?u=5
+#EXTINF:-1 tvg-logo="http://10.0.2.2:8899/img/logo/6.png" group-title="Upload",Upload-Sender 6
+http://10.0.2.2:8899/media/hls/index.m3u8?u=6
+#EXTINF:-1 tvg-logo="http://10.0.2.2:8899/img/logo/7.png" group-title="Upload",Upload-Sender 7
+http://10.0.2.2:8899/media/hls/index.m3u8?u=7
+#EXTINF:-1 tvg-logo="http://10.0.2.2:8899/img/logo/8.png" group-title="Upload",Upload-Sender 8
+http://10.0.2.2:8899/media/hls/index.m3u8?u=8
+#EXTINF:-1 group-title="Upload-Filme",Upload-Film 1
+http://10.0.2.2:8899/movie/test/test/1.mp4
+#EXTINF:-1 group-title="Upload-Filme",Upload-Film 2
+http://10.0.2.2:8899/movie/test/test/2.mp4
+#EXTINF:-1 group-title="Upload-Filme",Upload-Film 3
+http://10.0.2.2:8899/movie/test/test/3.mp4

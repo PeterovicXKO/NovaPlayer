@@ -1,0 +1,12 @@
+Gerät: AOSP TV on x86 · Android 11 · Heap-Limit 192m
+Web-Panel auf Port 8080
+Panel: Seite, Code-Prüfung und Hinzufügen geprüft
+Laden: loaded LIVE n=4000 source=network ms=770
+Laden: loaded MOVIE n=25000 source=network ms=613
+Laden: loaded SERIES n=3000 source=network ms=101
+Laden (M3U): loaded LIVE n=30000 source=network ms=526
+Speicher nach großen Listen:  TOTAL PSS: 133602 TOTAL RSS: 260460 TOTAL SWAP (KB): 32
+Java-Heap:  Java Heap: 19320 36712
+Neustart bis alle Listen bereit: 1502 ms (inkl. Messaufwand), App-Start laut System: TotalTime: 991
+Wiedergabe-Starts gesamt: 18  ·  Wiedergabe-Fehler: 0
+ERGEBNIS: alle Prüfungen bestanden

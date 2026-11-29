@@ -1,0 +1,2 @@
+61:w: file:///home/runner/work/NovaPlayer/NovaPlayer/app/src/main/java/com/nova/player/App.kt:54:58 'static field TRIM_MEMORY_RUNNING_LOW: Int' is deprecated. Deprecated in Java.
+64:w: file:///home/runner/work/NovaPlayer/NovaPlayer/app/src/main/java/com/nova/player/App.kt:54:58 'static field TRIM_MEMORY_RUNNING_LOW: Int' is deprecated. Deprecated in Java.

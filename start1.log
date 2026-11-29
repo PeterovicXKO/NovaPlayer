@@ -1,0 +1,7 @@
+Starting: Intent { cmp=com.nova.player/.ui.MainActivity }
+Status: ok
+LaunchState: COLD
+Activity: com.nova.player/.ui.PlaylistActivity
+TotalTime: 1667
+WaitTime: 1667
+Complete

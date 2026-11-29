@@ -1,0 +1,562 @@
+11-29 22:12:45.442 D/AndroidRuntime( 1792): Shutting down VM
+11-29 22:12:55.177 I/NovaPanel( 3045): listening port=8080 pin=443996
+11-29 22:13:04.748 I/NovaRepo( 3045): loaded LIVE n=4000 source=network ms=770
+11-29 22:13:05.362 I/NovaRepo( 3045): loaded MOVIE n=25000 source=network ms=613
+11-29 22:13:05.463 I/NovaRepo( 3045): loaded SERIES n=3000 source=network ms=101
+11-29 22:13:05.463 I/NovaUi  ( 3045): home ready LIVE=4000 MOVIE=25000 SERIES=3000
+11-29 22:13:08.338 D/AndroidRuntime( 3500): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+11-29 22:13:08.339 I/AndroidRuntime( 3500): Using default boot image
+11-29 22:13:08.339 I/AndroidRuntime( 3500): Leaving lock profiling enabled
+11-29 22:13:08.421 D/AndroidRuntime( 3500): Calling main entry com.android.commands.input.Input
+11-29 22:13:08.445 D/AndroidRuntime( 3500): Shutting down VM
+11-29 22:13:09.731 D/AndroidRuntime( 3516): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+11-29 22:13:09.732 I/AndroidRuntime( 3516): Using default boot image
+11-29 22:13:09.732 I/AndroidRuntime( 3516): Leaving lock profiling enabled
+11-29 22:13:09.795 D/AndroidRuntime( 3516): Calling main entry com.android.commands.input.Input
+11-29 22:13:09.799 D/AndroidRuntime( 3516): Shutting down VM
+11-29 22:13:11.099 D/AndroidRuntime( 3532): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+11-29 22:13:11.100 I/AndroidRuntime( 3532): Using default boot image
+11-29 22:13:11.100 I/AndroidRuntime( 3532): Leaving lock profiling enabled
+11-29 22:13:11.145 D/AndroidRuntime( 3532): Calling main entry com.android.commands.input.Input
+11-29 22:13:11.152 D/AndroidRuntime( 3532): Shutting down VM
+11-29 22:13:11.161 I/AndroidRuntime( 3532): NOTE: attach of thread 'Binder:3532_1' failed
+11-29 22:13:12.410 D/AndroidRuntime( 3548): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+11-29 22:13:12.411 I/AndroidRuntime( 3548): Using default boot image
+11-29 22:13:12.411 I/AndroidRuntime( 3548): Leaving lock profiling enabled
+11-29 22:13:12.455 D/AndroidRuntime( 3548): Calling main entry com.android.commands.input.Input
+11-29 22:13:12.460 D/AndroidRuntime( 3548): Shutting down VM
+11-29 22:13:15.762 D/AndroidRuntime( 3572): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+11-29 22:13:15.763 I/AndroidRuntime( 3572): Using default boot image
+11-29 22:13:15.763 I/AndroidRuntime( 3572): Leaving lock profiling enabled
+11-29 22:13:15.821 D/AndroidRuntime( 3572): Calling main entry com.android.commands.input.Input
+11-29 22:13:15.825 D/AndroidRuntime( 3572): Shutting down VM
+11-29 22:13:17.112 D/AndroidRuntime( 3646): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+11-29 22:13:17.122 I/AndroidRuntime( 3646): Using default boot image
+11-29 22:13:17.122 I/AndroidRuntime( 3646): Leaving lock profiling enabled
+11-29 22:13:17.175 D/AndroidRuntime( 3646): Calling main entry com.android.commands.input.Input
+11-29 22:13:17.187 D/AndroidRuntime( 3646): Shutting down VM
+11-29 22:13:17.192 I/AndroidRuntime( 3646): NOTE: attach of thread 'Binder:3646_2' failed
+11-29 22:13:18.460 D/AndroidRuntime( 3669): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+11-29 22:13:18.461 I/AndroidRuntime( 3669): Using default boot image
+11-29 22:13:18.461 I/AndroidRuntime( 3669): Leaving lock profiling enabled
+11-29 22:13:18.503 D/AndroidRuntime( 3669): Calling main entry com.android.commands.input.Input
+11-29 22:13:18.512 D/AndroidRuntime( 3669): Shutting down VM
+11-29 22:13:19.787 D/AndroidRuntime( 3786): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+11-29 22:13:19.790 I/AndroidRuntime( 3786): Using default boot image
+11-29 22:13:19.790 I/AndroidRuntime( 3786): Leaving lock profiling enabled
+11-29 22:13:19.841 D/AndroidRuntime( 3786): Calling main entry com.android.commands.input.Input
+11-29 22:13:19.849 D/AndroidRuntime( 3786): Shutting down VM
+11-29 22:13:22.545 D/AndroidRuntime( 3811): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+11-29 22:13:22.546 I/AndroidRuntime( 3811): Using default boot image
+11-29 22:13:22.546 I/AndroidRuntime( 3811): Leaving lock profiling enabled
+11-29 22:13:22.584 D/AndroidRuntime( 3811): Calling main entry com.android.commands.input.Input
+11-29 22:13:22.593 D/AndroidRuntime( 3811): Shutting down VM
+11-29 22:13:25.868 D/AndroidRuntime( 3828): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+11-29 22:13:25.876 I/AndroidRuntime( 3828): Using default boot image
+11-29 22:13:25.876 I/AndroidRuntime( 3828): Leaving lock profiling enabled
+11-29 22:13:25.915 D/AndroidRuntime( 3828): Calling main entry com.android.commands.input.Input
+11-29 22:13:25.919 D/AndroidRuntime( 3828): Shutting down VM
+11-29 22:13:27.170 D/AndroidRuntime( 3859): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+11-29 22:13:27.171 I/AndroidRuntime( 3859): Using default boot image
+11-29 22:13:27.171 I/AndroidRuntime( 3859): Leaving lock profiling enabled
+11-29 22:13:27.210 D/AndroidRuntime( 3859): Calling main entry com.android.commands.input.Input
+11-29 22:13:27.218 D/AndroidRuntime( 3859): Shutting down VM
+11-29 22:13:28.491 D/AndroidRuntime( 3873): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+11-29 22:13:28.492 I/AndroidRuntime( 3873): Using default boot image
+11-29 22:13:28.492 I/AndroidRuntime( 3873): Leaving lock profiling enabled
+11-29 22:13:28.531 D/AndroidRuntime( 3873): Calling main entry com.android.commands.input.Input
+11-29 22:13:28.533 D/AndroidRuntime( 3873): Shutting down VM
+11-29 22:13:29.781 D/AndroidRuntime( 3886): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+11-29 22:13:29.782 I/AndroidRuntime( 3886): Using default boot image
+11-29 22:13:29.782 I/AndroidRuntime( 3886): Leaving lock profiling enabled
+11-29 22:13:29.820 D/AndroidRuntime( 3886): Calling main entry com.android.commands.input.Input
+11-29 22:13:29.825 D/AndroidRuntime( 3886): Shutting down VM
+11-29 22:13:29.863 I/NovaUi  ( 3045): browse LIVE ready n=4000
+11-29 22:13:33.531 D/AndroidRuntime( 3932): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+11-29 22:13:33.533 I/AndroidRuntime( 3932): Using default boot image
+11-29 22:13:33.533 I/AndroidRuntime( 3932): Leaving lock profiling enabled
+11-29 22:13:33.572 D/AndroidRuntime( 3932): Calling main entry com.android.commands.input.Input
+11-29 22:13:33.576 D/AndroidRuntime( 3932): Shutting down VM
+11-29 22:13:34.824 D/AndroidRuntime( 3946): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+11-29 22:13:34.825 I/AndroidRuntime( 3946): Using default boot image
+11-29 22:13:34.825 I/AndroidRuntime( 3946): Leaving lock profiling enabled
+11-29 22:13:34.863 D/AndroidRuntime( 3946): Calling main entry com.android.commands.input.Input
+11-29 22:13:34.871 D/AndroidRuntime( 3946): Shutting down VM
+11-29 22:13:36.119 D/AndroidRuntime( 3959): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+11-29 22:13:36.120 I/AndroidRuntime( 3959): Using default boot image
+11-29 22:13:36.120 I/AndroidRuntime( 3959): Leaving lock profiling enabled
+11-29 22:13:36.158 D/AndroidRuntime( 3959): Calling main entry com.android.commands.input.Input
+11-29 22:13:36.161 I/ExoPlayerImpl( 3045): Init 8709319 [AndroidXMedia3/1.5.1] [generic_x86, AOSP TV on x86, Google, 30]
+11-29 22:13:36.173 D/AndroidRuntime( 3959): Shutting down VM
+11-29 22:13:36.506 I/NovaPlayer( 3045): preview READY
+11-29 22:13:42.126 D/AndroidRuntime( 4148): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+11-29 22:13:42.127 I/AndroidRuntime( 4148): Using default boot image
+11-29 22:13:42.127 I/AndroidRuntime( 4148): Leaving lock profiling enabled
+11-29 22:13:42.207 D/AndroidRuntime( 4148): Calling main entry com.android.commands.input.Input
+11-29 22:13:42.209 I/ExoPlayerImpl( 3045): Release 8709319 [AndroidXMedia3/1.5.1] [generic_x86, AOSP TV on x86, Google, 30] [media3.common, media3.ui, media3.exoplayer, media3.decoder, media3.datasource, media3.extractor]
+11-29 22:13:42.216 W/ExoPlayerImplInternal( 3045): Ignoring messages sent after release.
+11-29 22:13:42.224 D/AndroidRuntime( 4148): Shutting down VM
+11-29 22:13:42.307 I/ExoPlayerImpl( 3045): Init b72aee5 [AndroidXMedia3/1.5.1] [generic_x86, AOSP TV on x86, Google, 30]
+11-29 22:13:42.321 I/NovaPlayer( 3045): play Sender 3
+11-29 22:13:42.998 I/NovaPlayer( 3045): READY Sender 3
+11-29 22:13:48.323 D/AndroidRuntime( 4353): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+11-29 22:13:48.332 I/AndroidRuntime( 4353): Using default boot image
+11-29 22:13:48.332 I/AndroidRuntime( 4353): Leaving lock profiling enabled
+11-29 22:13:48.417 D/AndroidRuntime( 4353): Calling main entry com.android.commands.input.Input
+11-29 22:13:48.419 I/NovaPlayer( 3045): play Sender 4
+11-29 22:13:48.425 D/AndroidRuntime( 4353): Shutting down VM
+11-29 22:13:48.762 I/NovaPlayer( 3045): READY Sender 4
+11-29 22:13:49.860 D/AndroidRuntime( 4414): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+11-29 22:13:49.861 I/AndroidRuntime( 4414): Using default boot image
+11-29 22:13:49.861 I/AndroidRuntime( 4414): Leaving lock profiling enabled
+11-29 22:13:49.928 D/AndroidRuntime( 4414): Calling main entry com.android.commands.input.Input
+11-29 22:13:49.936 I/NovaPlayer( 3045): play Sender 5
+11-29 22:13:49.944 D/AndroidRuntime( 4414): Shutting down VM
+11-29 22:13:50.596 I/NovaPlayer( 3045): READY Sender 5
+11-29 22:13:51.446 D/AndroidRuntime( 4467): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+11-29 22:13:51.447 I/AndroidRuntime( 4467): Using default boot image
+11-29 22:13:51.447 I/AndroidRuntime( 4467): Leaving lock profiling enabled
+11-29 22:13:51.499 D/AndroidRuntime( 4467): Calling main entry com.android.commands.input.Input
+11-29 22:13:51.527 I/NovaPlayer( 3045): play Sender 4
+11-29 22:13:51.538 D/AndroidRuntime( 4467): Shutting down VM
+11-29 22:13:52.114 I/NovaPlayer( 3045): READY Sender 4
+11-29 22:13:53.524 D/AndroidRuntime( 4543): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+11-29 22:13:53.526 I/AndroidRuntime( 4543): Using default boot image
+11-29 22:13:53.526 I/AndroidRuntime( 4543): Leaving lock profiling enabled
+11-29 22:13:53.590 D/AndroidRuntime( 4543): Calling main entry com.android.commands.input.Input
+11-29 22:13:53.609 D/AndroidRuntime( 4543): Shutting down VM
+11-29 22:14:00.024 D/AndroidRuntime( 4767): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+11-29 22:14:00.034 I/AndroidRuntime( 4767): Using default boot image
+11-29 22:14:00.034 I/AndroidRuntime( 4767): Leaving lock profiling enabled
+11-29 22:14:00.119 D/AndroidRuntime( 4767): Calling main entry com.android.commands.input.Input
+11-29 22:14:00.146 D/AndroidRuntime( 4767): Shutting down VM
+11-29 22:14:02.475 D/AndroidRuntime( 4849): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+11-29 22:14:02.476 I/AndroidRuntime( 4849): Using default boot image
+11-29 22:14:02.476 I/AndroidRuntime( 4849): Leaving lock profiling enabled
+11-29 22:14:02.553 D/AndroidRuntime( 4849): Calling main entry com.android.commands.input.Input
+11-29 22:14:02.601 D/AndroidRuntime( 4849): Shutting down VM
+11-29 22:14:03.265 I/ExoPlayerImpl( 3045): Release b72aee5 [AndroidXMedia3/1.5.1] [generic_x86, AOSP TV on x86, Google, 30] [media3.common, media3.ui, media3.exoplayer, media3.decoder, media3.datasource, media3.extractor]
+11-29 22:14:03.297 W/ExoPlayerImplInternal( 3045): Ignoring messages sent after release.
+11-29 22:14:06.022 D/AndroidRuntime( 4940): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+11-29 22:14:06.023 I/AndroidRuntime( 4940): Using default boot image
+11-29 22:14:06.023 I/AndroidRuntime( 4940): Leaving lock profiling enabled
+11-29 22:14:06.061 D/AndroidRuntime( 4940): Calling main entry com.android.commands.input.Input
+11-29 22:14:06.070 D/AndroidRuntime( 4940): Shutting down VM
+11-29 22:14:09.348 D/AndroidRuntime( 4953): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+11-29 22:14:09.349 I/AndroidRuntime( 4953): Using default boot image
+11-29 22:14:09.349 I/AndroidRuntime( 4953): Leaving lock profiling enabled
+11-29 22:14:09.392 D/AndroidRuntime( 4953): Calling main entry com.android.commands.input.Input
+11-29 22:14:09.396 D/AndroidRuntime( 4953): Shutting down VM
+11-29 22:14:10.661 D/AndroidRuntime( 4973): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+11-29 22:14:10.662 I/AndroidRuntime( 4973): Using default boot image
+11-29 22:14:10.662 I/AndroidRuntime( 4973): Leaving lock profiling enabled
+11-29 22:14:10.701 D/AndroidRuntime( 4973): Calling main entry com.android.commands.input.Input
+11-29 22:14:10.706 D/AndroidRuntime( 4973): Shutting down VM
+11-29 22:14:10.730 I/NovaUi  ( 3045): browse MOVIE ready n=25000
+11-29 22:14:15.172 D/AndroidRuntime( 5069): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+11-29 22:14:15.174 I/AndroidRuntime( 5069): Using default boot image
+11-29 22:14:15.174 I/AndroidRuntime( 5069): Leaving lock profiling enabled
+11-29 22:14:15.220 D/AndroidRuntime( 5069): Calling main entry com.android.commands.input.Input
+11-29 22:14:15.227 D/AndroidRuntime( 5069): Shutting down VM
+11-29 22:14:16.479 D/AndroidRuntime( 5083): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+11-29 22:14:16.481 I/AndroidRuntime( 5083): Using default boot image
+11-29 22:14:16.481 I/AndroidRuntime( 5083): Leaving lock profiling enabled
+11-29 22:14:16.519 D/AndroidRuntime( 5083): Calling main entry com.android.commands.input.Input
+11-29 22:14:16.522 D/AndroidRuntime( 5083): Shutting down VM
+11-29 22:14:20.103 D/AndroidRuntime( 5100): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+11-29 22:14:20.104 I/AndroidRuntime( 5100): Using default boot image
+11-29 22:14:20.104 I/AndroidRuntime( 5100): Leaving lock profiling enabled
+11-29 22:14:20.145 D/AndroidRuntime( 5100): Calling main entry com.android.commands.input.Input
+11-29 22:14:20.159 D/AndroidRuntime( 5100): Shutting down VM
+11-29 22:14:20.164 I/NovaUi  ( 3045): detail resume pos=0
+11-29 22:14:20.165 I/NovaUi  ( 3045): detail resume pos=0
+11-29 22:14:25.695 D/AndroidRuntime( 5174): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+11-29 22:14:25.696 I/AndroidRuntime( 5174): Using default boot image
+11-29 22:14:25.696 I/AndroidRuntime( 5174): Leaving lock profiling enabled
+11-29 22:14:25.734 D/AndroidRuntime( 5174): Calling main entry com.android.commands.input.Input
+11-29 22:14:25.740 D/AndroidRuntime( 5174): Shutting down VM
+11-29 22:14:25.759 I/ExoPlayerImpl( 3045): Init 991ceb3 [AndroidXMedia3/1.5.1] [generic_x86, AOSP TV on x86, Google, 30]
+11-29 22:14:25.761 I/NovaPlayer( 3045): play Film 2 (2002)
+11-29 22:14:26.659 I/NovaPlayer( 3045): READY Film 2 (2002)
+11-29 22:14:33.997 D/AndroidRuntime( 5400): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+11-29 22:14:33.998 I/AndroidRuntime( 5400): Using default boot image
+11-29 22:14:33.998 I/AndroidRuntime( 5400): Leaving lock profiling enabled
+11-29 22:14:34.086 D/AndroidRuntime( 5400): Calling main entry com.android.commands.input.Input
+11-29 22:14:34.088 I/NovaPlayer( 3045): seek to 17345
+11-29 22:14:34.090 D/AndroidRuntime( 5400): Shutting down VM
+11-29 22:14:34.850 I/NovaPlayer( 3045): READY Film 2 (2002)
+11-29 22:14:35.446 D/AndroidRuntime( 5478): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+11-29 22:14:35.447 I/AndroidRuntime( 5478): Using default boot image
+11-29 22:14:35.447 I/AndroidRuntime( 5478): Leaving lock profiling enabled
+11-29 22:14:35.515 D/AndroidRuntime( 5478): Calling main entry com.android.commands.input.Input
+11-29 22:14:35.518 I/NovaPlayer( 3045): seek to 28048
+11-29 22:14:35.519 D/AndroidRuntime( 5478): Shutting down VM
+11-29 22:14:35.656 I/NovaPlayer( 3045): READY Film 2 (2002)
+11-29 22:14:36.817 D/AndroidRuntime( 5537): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+11-29 22:14:36.819 I/AndroidRuntime( 5537): Using default boot image
+11-29 22:14:36.819 I/AndroidRuntime( 5537): Leaving lock profiling enabled
+11-29 22:14:36.892 D/AndroidRuntime( 5537): Calling main entry com.android.commands.input.Input
+11-29 22:14:36.898 I/NovaPlayer( 3045): seek to 39290
+11-29 22:14:36.899 D/AndroidRuntime( 5537): Shutting down VM
+11-29 22:14:37.517 I/NovaPlayer( 3045): READY Film 2 (2002)
+11-29 22:14:45.100 D/AndroidRuntime( 5796): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+11-29 22:14:45.110 I/AndroidRuntime( 5796): Using default boot image
+11-29 22:14:45.111 I/AndroidRuntime( 5796): Leaving lock profiling enabled
+11-29 22:14:45.176 D/AndroidRuntime( 5796): Calling main entry com.android.commands.input.Input
+11-29 22:14:45.214 D/AndroidRuntime( 5796): Shutting down VM
+11-29 22:14:45.226 I/NovaUi  ( 3045): detail resume pos=46995
+11-29 22:14:46.168 I/ExoPlayerImpl( 3045): Release 991ceb3 [AndroidXMedia3/1.5.1] [generic_x86, AOSP TV on x86, Google, 30] [media3.common, media3.ui, media3.exoplayer, media3.decoder, media3.datasource, media3.extractor]
+11-29 22:14:46.180 W/ExoPlayerImplInternal( 3045): Ignoring messages sent after release.
+11-29 22:14:49.864 D/AndroidRuntime( 5847): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+11-29 22:14:49.865 I/AndroidRuntime( 5847): Using default boot image
+11-29 22:14:49.865 I/AndroidRuntime( 5847): Leaving lock profiling enabled
+11-29 22:14:49.905 D/AndroidRuntime( 5847): Calling main entry com.android.commands.input.Input
+11-29 22:14:49.946 D/AndroidRuntime( 5847): Shutting down VM
+11-29 22:14:53.261 D/AndroidRuntime( 5862): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+11-29 22:14:53.262 I/AndroidRuntime( 5862): Using default boot image
+11-29 22:14:53.262 I/AndroidRuntime( 5862): Leaving lock profiling enabled
+11-29 22:14:53.302 D/AndroidRuntime( 5862): Calling main entry com.android.commands.input.Input
+11-29 22:14:53.310 D/AndroidRuntime( 5862): Shutting down VM
+11-29 22:14:56.624 D/AndroidRuntime( 5875): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+11-29 22:14:56.625 I/AndroidRuntime( 5875): Using default boot image
+11-29 22:14:56.625 I/AndroidRuntime( 5875): Leaving lock profiling enabled
+11-29 22:14:56.664 D/AndroidRuntime( 5875): Calling main entry com.android.commands.input.Input
+11-29 22:14:56.670 D/AndroidRuntime( 5875): Shutting down VM
+11-29 22:14:57.951 D/AndroidRuntime( 5890): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+11-29 22:14:57.952 I/AndroidRuntime( 5890): Using default boot image
+11-29 22:14:57.952 I/AndroidRuntime( 5890): Leaving lock profiling enabled
+11-29 22:14:57.992 D/AndroidRuntime( 5890): Calling main entry com.android.commands.input.Input
+11-29 22:14:57.996 D/AndroidRuntime( 5890): Shutting down VM
+11-29 22:14:58.031 I/NovaUi  ( 3045): browse SERIES ready n=3000
+11-29 22:15:02.376 D/AndroidRuntime( 5912): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+11-29 22:15:02.377 I/AndroidRuntime( 5912): Using default boot image
+11-29 22:15:02.377 I/AndroidRuntime( 5912): Leaving lock profiling enabled
+11-29 22:15:02.416 D/AndroidRuntime( 5912): Calling main entry com.android.commands.input.Input
+11-29 22:15:02.420 D/AndroidRuntime( 5912): Shutting down VM
+11-29 22:15:03.706 D/AndroidRuntime( 5926): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+11-29 22:15:03.707 I/AndroidRuntime( 5926): Using default boot image
+11-29 22:15:03.707 I/AndroidRuntime( 5926): Leaving lock profiling enabled
+11-29 22:15:03.746 D/AndroidRuntime( 5926): Calling main entry com.android.commands.input.Input
+11-29 22:15:03.751 D/AndroidRuntime( 5926): Shutting down VM
+11-29 22:15:10.068 D/AndroidRuntime( 5940): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+11-29 22:15:10.069 I/AndroidRuntime( 5940): Using default boot image
+11-29 22:15:10.069 I/AndroidRuntime( 5940): Leaving lock profiling enabled
+11-29 22:15:10.108 D/AndroidRuntime( 5940): Calling main entry com.android.commands.input.Input
+11-29 22:15:10.112 D/AndroidRuntime( 5940): Shutting down VM
+11-29 22:15:11.362 D/AndroidRuntime( 5954): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+11-29 22:15:11.363 I/AndroidRuntime( 5954): Using default boot image
+11-29 22:15:11.363 I/AndroidRuntime( 5954): Leaving lock profiling enabled
+11-29 22:15:11.406 D/AndroidRuntime( 5954): Calling main entry com.android.commands.input.Input
+11-29 22:15:11.409 D/AndroidRuntime( 5954): Shutting down VM
+11-29 22:15:13.929 D/AndroidRuntime( 5971): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+11-29 22:15:13.930 I/AndroidRuntime( 5971): Using default boot image
+11-29 22:15:13.930 I/AndroidRuntime( 5971): Leaving lock profiling enabled
+11-29 22:15:13.971 D/AndroidRuntime( 5971): Calling main entry com.android.commands.input.Input
+11-29 22:15:13.975 D/AndroidRuntime( 5971): Shutting down VM
+11-29 22:15:13.985 I/ExoPlayerImpl( 3045): Init e01f0e9 [AndroidXMedia3/1.5.1] [generic_x86, AOSP TV on x86, Google, 30]
+11-29 22:15:13.986 I/NovaPlayer( 3045): play Serie 1 – S1 E1  Folge 1
+11-29 22:15:14.558 I/NovaPlayer( 3045): READY Serie 1 – S1 E1  Folge 1
+11-29 22:15:20.069 D/AndroidRuntime( 6202): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+11-29 22:15:20.076 I/AndroidRuntime( 6202): Using default boot image
+11-29 22:15:20.076 I/AndroidRuntime( 6202): Leaving lock profiling enabled
+11-29 22:15:20.156 D/AndroidRuntime( 6202): Calling main entry com.android.commands.input.Input
+11-29 22:15:20.177 D/AndroidRuntime( 6202): Shutting down VM
+11-29 22:15:21.243 I/ExoPlayerImpl( 3045): Release e01f0e9 [AndroidXMedia3/1.5.1] [generic_x86, AOSP TV on x86, Google, 30] [media3.common, media3.ui, media3.exoplayer, media3.decoder, media3.datasource, media3.extractor]
+11-29 22:15:21.257 W/ExoPlayerImplInternal( 3045): Ignoring messages sent after release.
+11-29 22:15:23.602 D/AndroidRuntime( 6248): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+11-29 22:15:23.603 I/AndroidRuntime( 6248): Using default boot image
+11-29 22:15:23.603 I/AndroidRuntime( 6248): Leaving lock profiling enabled
+11-29 22:15:23.651 D/AndroidRuntime( 6248): Calling main entry com.android.commands.input.Input
+11-29 22:15:23.675 D/AndroidRuntime( 6248): Shutting down VM
+11-29 22:15:26.942 D/AndroidRuntime( 6261): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+11-29 22:15:26.943 I/AndroidRuntime( 6261): Using default boot image
+11-29 22:15:26.943 I/AndroidRuntime( 6261): Leaving lock profiling enabled
+11-29 22:15:26.983 D/AndroidRuntime( 6261): Calling main entry com.android.commands.input.Input
+11-29 22:15:27.012 D/AndroidRuntime( 6261): Shutting down VM
+11-29 22:15:30.804 I/NovaRepo( 3045): loaded LIVE n=30000 source=network ms=526
+11-29 22:15:30.805 I/NovaUi  ( 3045): home ready LIVE=30000 MOVIE=25000 SERIES=5000
+11-29 22:15:34.001 D/AndroidRuntime( 6287): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+11-29 22:15:34.002 I/AndroidRuntime( 6287): Using default boot image
+11-29 22:15:34.002 I/AndroidRuntime( 6287): Leaving lock profiling enabled
+11-29 22:15:34.046 D/AndroidRuntime( 6287): Calling main entry com.android.commands.input.Input
+11-29 22:15:34.054 D/AndroidRuntime( 6287): Shutting down VM
+11-29 22:15:35.312 D/AndroidRuntime( 6302): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+11-29 22:15:35.313 I/AndroidRuntime( 6302): Using default boot image
+11-29 22:15:35.313 I/AndroidRuntime( 6302): Leaving lock profiling enabled
+11-29 22:15:35.352 D/AndroidRuntime( 6302): Calling main entry com.android.commands.input.Input
+11-29 22:15:35.355 D/AndroidRuntime( 6302): Shutting down VM
+11-29 22:15:36.626 D/AndroidRuntime( 6315): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+11-29 22:15:36.627 I/AndroidRuntime( 6315): Using default boot image
+11-29 22:15:36.627 I/AndroidRuntime( 6315): Leaving lock profiling enabled
+11-29 22:15:36.666 D/AndroidRuntime( 6315): Calling main entry com.android.commands.input.Input
+11-29 22:15:36.670 D/AndroidRuntime( 6315): Shutting down VM
+11-29 22:15:36.694 I/NovaUi  ( 3045): browse LIVE ready n=30000
+11-29 22:15:39.999 D/AndroidRuntime( 6333): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+11-29 22:15:40.000 I/AndroidRuntime( 6333): Using default boot image
+11-29 22:15:40.000 I/AndroidRuntime( 6333): Leaving lock profiling enabled
+11-29 22:15:40.042 D/AndroidRuntime( 6333): Calling main entry com.android.commands.input.Input
+11-29 22:15:40.046 D/AndroidRuntime( 6333): Shutting down VM
+11-29 22:15:41.295 D/AndroidRuntime( 6347): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+11-29 22:15:41.296 I/AndroidRuntime( 6347): Using default boot image
+11-29 22:15:41.296 I/AndroidRuntime( 6347): Leaving lock profiling enabled
+11-29 22:15:41.340 D/AndroidRuntime( 6347): Calling main entry com.android.commands.input.Input
+11-29 22:15:41.343 D/AndroidRuntime( 6347): Shutting down VM
+11-29 22:15:42.613 D/AndroidRuntime( 6360): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+11-29 22:15:42.614 I/AndroidRuntime( 6360): Using default boot image
+11-29 22:15:42.614 I/AndroidRuntime( 6360): Leaving lock profiling enabled
+11-29 22:15:42.654 D/AndroidRuntime( 6360): Calling main entry com.android.commands.input.Input
+11-29 22:15:42.656 D/AndroidRuntime( 6360): Shutting down VM
+11-29 22:15:45.970 D/AndroidRuntime( 6373): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+11-29 22:15:45.971 I/AndroidRuntime( 6373): Using default boot image
+11-29 22:15:45.971 I/AndroidRuntime( 6373): Leaving lock profiling enabled
+11-29 22:15:46.010 D/AndroidRuntime( 6373): Calling main entry com.android.commands.input.Input
+11-29 22:15:46.014 D/AndroidRuntime( 6373): Shutting down VM
+11-29 22:15:47.262 D/AndroidRuntime( 6387): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+11-29 22:15:47.263 I/AndroidRuntime( 6387): Using default boot image
+11-29 22:15:47.263 I/AndroidRuntime( 6387): Leaving lock profiling enabled
+11-29 22:15:47.302 D/AndroidRuntime( 6387): Calling main entry com.android.commands.input.Input
+11-29 22:15:47.304 I/ExoPlayerImpl( 3045): Init e3efa20 [AndroidXMedia3/1.5.1] [generic_x86, AOSP TV on x86, Google, 30]
+11-29 22:15:47.308 D/AndroidRuntime( 6387): Shutting down VM
+11-29 22:15:47.484 I/NovaPlayer( 3045): preview READY
+11-29 22:15:57.154 D/AndroidRuntime( 6665): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+11-29 22:15:57.155 I/AndroidRuntime( 6665): Using default boot image
+11-29 22:15:57.155 I/AndroidRuntime( 6665): Leaving lock profiling enabled
+11-29 22:15:57.229 D/AndroidRuntime( 6665): Calling main entry com.android.commands.input.Input
+11-29 22:15:57.231 I/ExoPlayerImpl( 3045): Release e3efa20 [AndroidXMedia3/1.5.1] [generic_x86, AOSP TV on x86, Google, 30] [media3.common, media3.ui, media3.exoplayer, media3.decoder, media3.datasource, media3.extractor, media3.exoplayer.hls]
+11-29 22:15:57.248 W/ExoPlayerImplInternal( 3045): Ignoring messages sent after release.
+11-29 22:15:57.260 D/AndroidRuntime( 6665): Shutting down VM
+11-29 22:15:57.331 I/ExoPlayerImpl( 3045): Init a2b6c58 [AndroidXMedia3/1.5.1] [generic_x86, AOSP TV on x86, Google, 30]
+11-29 22:15:57.333 I/NovaPlayer( 3045): play Kanal 182 HD
+11-29 22:15:57.596 I/NovaPlayer( 3045): READY Kanal 182 HD
+11-29 22:16:07.308 D/AndroidRuntime( 6942): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+11-29 22:16:07.309 I/AndroidRuntime( 6942): Using default boot image
+11-29 22:16:07.309 I/AndroidRuntime( 6942): Leaving lock profiling enabled
+11-29 22:16:07.413 D/AndroidRuntime( 6942): Calling main entry com.android.commands.input.Input
+11-29 22:16:07.437 D/AndroidRuntime( 6942): Shutting down VM
+11-29 22:16:08.049 I/ExoPlayerImpl( 3045): Release a2b6c58 [AndroidXMedia3/1.5.1] [generic_x86, AOSP TV on x86, Google, 30] [media3.common, media3.ui, media3.exoplayer, media3.decoder, media3.datasource, media3.extractor, media3.exoplayer.hls]
+11-29 22:16:08.133 W/ExoPlayerImplInternal( 3045): Ignoring messages sent after release.
+11-29 22:16:10.891 D/AndroidRuntime( 6975): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+11-29 22:16:10.892 I/AndroidRuntime( 6975): Using default boot image
+11-29 22:16:10.892 I/AndroidRuntime( 6975): Leaving lock profiling enabled
+11-29 22:16:10.942 D/AndroidRuntime( 6975): Calling main entry com.android.commands.input.Input
+11-29 22:16:10.954 D/AndroidRuntime( 6975): Shutting down VM
+11-29 22:16:14.361 I/NovaRepo( 3045): loaded LIVE n=8 source=network ms=1
+11-29 22:16:14.361 I/NovaUi  ( 3045): home ready LIVE=8 MOVIE=3 SERIES=0
+11-29 22:16:14.508 I/NovaRepo( 3045): loaded LIVE n=4000 source=disk ms=17
+11-29 22:16:14.550 I/NovaRepo( 3045): loaded MOVIE n=25000 source=disk ms=42
+11-29 22:16:14.568 I/NovaRepo( 3045): loaded SERIES n=3000 source=disk ms=9
+11-29 22:16:14.580 I/NovaUi  ( 3045): home ready LIVE=4000 MOVIE=25000 SERIES=3000
+11-29 22:16:17.784 D/AndroidRuntime( 7003): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+11-29 22:16:17.785 I/AndroidRuntime( 7003): Using default boot image
+11-29 22:16:17.785 I/AndroidRuntime( 7003): Leaving lock profiling enabled
+11-29 22:16:17.825 D/AndroidRuntime( 7003): Calling main entry com.android.commands.input.Input
+11-29 22:16:17.829 D/AndroidRuntime( 7003): Shutting down VM
+11-29 22:16:19.080 D/AndroidRuntime( 7018): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+11-29 22:16:19.081 I/AndroidRuntime( 7018): Using default boot image
+11-29 22:16:19.081 I/AndroidRuntime( 7018): Leaving lock profiling enabled
+11-29 22:16:19.126 D/AndroidRuntime( 7018): Calling main entry com.android.commands.input.Input
+11-29 22:16:19.128 D/AndroidRuntime( 7018): Shutting down VM
+11-29 22:16:20.377 D/AndroidRuntime( 7031): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+11-29 22:16:20.379 I/AndroidRuntime( 7031): Using default boot image
+11-29 22:16:20.379 I/AndroidRuntime( 7031): Leaving lock profiling enabled
+11-29 22:16:20.422 D/AndroidRuntime( 7031): Calling main entry com.android.commands.input.Input
+11-29 22:16:20.424 D/AndroidRuntime( 7031): Shutting down VM
+11-29 22:16:21.673 D/AndroidRuntime( 7044): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+11-29 22:16:21.674 I/AndroidRuntime( 7044): Using default boot image
+11-29 22:16:21.674 I/AndroidRuntime( 7044): Leaving lock profiling enabled
+11-29 22:16:21.718 D/AndroidRuntime( 7044): Calling main entry com.android.commands.input.Input
+11-29 22:16:21.722 D/AndroidRuntime( 7044): Shutting down VM
+11-29 22:16:26.409 D/AndroidRuntime( 7063): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+11-29 22:16:26.410 I/AndroidRuntime( 7063): Using default boot image
+11-29 22:16:26.410 I/AndroidRuntime( 7063): Leaving lock profiling enabled
+11-29 22:16:26.449 D/AndroidRuntime( 7063): Calling main entry com.android.commands.input.Input
+11-29 22:16:26.474 D/AndroidRuntime( 7063): Shutting down VM
+11-29 22:16:31.610 I/NovaPanel( 7105): listening port=8080 pin=443996
+11-29 22:16:31.894 I/NovaRepo( 7105): loaded LIVE n=4000 source=disk ms=78
+11-29 22:16:32.509 I/NovaRepo( 7105): loaded MOVIE n=25000 source=disk ms=145
+11-29 22:16:32.607 I/NovaRepo( 7105): loaded SERIES n=3000 source=disk ms=5
+11-29 22:16:32.608 I/NovaUi  ( 7105): home ready LIVE=4000 MOVIE=25000 SERIES=3000
+11-29 22:16:37.245 D/AndroidRuntime( 7150): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+11-29 22:16:37.246 I/AndroidRuntime( 7150): Using default boot image
+11-29 22:16:37.246 I/AndroidRuntime( 7150): Leaving lock profiling enabled
+11-29 22:16:37.286 D/AndroidRuntime( 7150): Calling main entry com.android.commands.monkey.Monkey
+11-29 22:16:37.312 I/NovaUi  ( 7105): home ready LIVE=4000 MOVIE=25000 SERIES=3000
+11-29 22:16:38.284 I/NovaRepo( 7105): loaded LIVE n=4000 source=network ms=181
+11-29 22:16:38.547 I/NovaRepo( 7105): loaded MOVIE n=25000 source=network ms=262
+11-29 22:16:38.683 I/NovaRepo( 7105): loaded SERIES n=3000 source=network ms=122
+11-29 22:16:38.683 I/NovaUi  ( 7105): home ready LIVE=4000 MOVIE=25000 SERIES=3000
+11-29 22:16:49.832 I/AndroidRuntime( 7150): VM exiting with result code 0.
+11-29 22:16:49.970 D/AndroidRuntime( 7171): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+11-29 22:16:49.971 I/AndroidRuntime( 7171): Using default boot image
+11-29 22:16:49.971 I/AndroidRuntime( 7171): Leaving lock profiling enabled
+11-29 22:16:50.016 D/AndroidRuntime( 7171): Calling main entry com.android.commands.input.Input
+11-29 22:16:50.028 D/AndroidRuntime( 7171): Shutting down VM
+11-29 22:16:51.353 D/AndroidRuntime( 7184): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+11-29 22:16:51.354 I/AndroidRuntime( 7184): Using default boot image
+11-29 22:16:51.354 I/AndroidRuntime( 7184): Leaving lock profiling enabled
+11-29 22:16:51.400 D/AndroidRuntime( 7184): Calling main entry com.android.commands.input.Input
+11-29 22:16:51.414 D/AndroidRuntime( 7184): Shutting down VM
+11-29 22:16:54.727 D/AndroidRuntime( 7205): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+11-29 22:16:54.728 I/AndroidRuntime( 7205): Using default boot image
+11-29 22:16:54.728 I/AndroidRuntime( 7205): Leaving lock profiling enabled
+11-29 22:16:54.766 D/AndroidRuntime( 7205): Calling main entry com.android.commands.monkey.Monkey
+11-29 22:16:54.800 I/NovaUi  ( 7105): home ready LIVE=4000 MOVIE=25000 SERIES=3000
+11-29 22:16:56.329 I/NovaUi  ( 7105): browse LIVE ready n=4000
+11-29 22:17:01.941 I/ExoPlayerImpl( 7105): Init 1fa024a [AndroidXMedia3/1.5.1] [generic_x86, AOSP TV on x86, Google, 30]
+11-29 22:17:01.974 I/NovaPlayer( 7105): play Sender 1
+11-29 22:17:02.902 I/NovaPlayer( 7105): play Sender 41
+11-29 22:17:03.839 I/NovaPlayer( 7105): READY Sender 41
+11-29 22:17:07.093 I/NovaPlayer( 7105): READY Sender 41
+11-29 22:17:12.728 I/AndroidRuntime( 7205): VM exiting with result code 0.
+11-29 22:17:13.355 D/AndroidRuntime( 7632): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+11-29 22:17:13.452 I/AndroidRuntime( 7632): Using default boot image
+11-29 22:17:13.452 I/AndroidRuntime( 7632): Leaving lock profiling enabled
+11-29 22:17:13.798 D/AndroidRuntime( 7632): Calling main entry com.android.commands.input.Input
+11-29 22:17:13.992 D/AndroidRuntime( 7632): Shutting down VM
+11-29 22:17:15.516 D/AndroidRuntime( 7707): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+11-29 22:17:15.542 I/AndroidRuntime( 7707): Using default boot image
+11-29 22:17:15.542 I/AndroidRuntime( 7707): Leaving lock profiling enabled
+11-29 22:17:15.845 D/AndroidRuntime( 7707): Calling main entry com.android.commands.input.Input
+11-29 22:17:15.866 D/AndroidRuntime( 7707): Shutting down VM
+11-29 22:17:19.462 D/AndroidRuntime( 7841): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+11-29 22:17:19.485 I/AndroidRuntime( 7841): Using default boot image
+11-29 22:17:19.485 I/AndroidRuntime( 7841): Leaving lock profiling enabled
+11-29 22:17:19.661 D/AndroidRuntime( 7841): Calling main entry com.android.commands.monkey.Monkey
+11-29 22:17:20.356 I/NovaUi  ( 7105): home ready LIVE=4000 MOVIE=25000 SERIES=3000
+11-29 22:17:20.914 I/ExoPlayerImpl( 7105): Release 1fa024a [AndroidXMedia3/1.5.1] [generic_x86, AOSP TV on x86, Google, 30] [media3.common, media3.ui, media3.exoplayer, media3.decoder, media3.exoplayer.hls, media3.datasource, media3.extractor]
+11-29 22:17:20.947 W/ExoPlayerImplInternal( 7105): Ignoring messages sent after release.
+11-29 22:17:33.430 I/AndroidRuntime( 7841): VM exiting with result code 0.
+11-29 22:17:33.494 D/AndroidRuntime( 7908): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+11-29 22:17:33.495 I/AndroidRuntime( 7908): Using default boot image
+11-29 22:17:33.495 I/AndroidRuntime( 7908): Leaving lock profiling enabled
+11-29 22:17:33.536 D/AndroidRuntime( 7908): Calling main entry com.android.commands.input.Input
+11-29 22:17:33.555 D/AndroidRuntime( 7908): Shutting down VM
+11-29 22:17:34.873 D/AndroidRuntime( 7924): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+11-29 22:17:34.876 I/AndroidRuntime( 7924): Using default boot image
+11-29 22:17:34.876 I/AndroidRuntime( 7924): Leaving lock profiling enabled
+11-29 22:17:34.923 D/AndroidRuntime( 7924): Calling main entry com.android.commands.input.Input
+11-29 22:17:34.943 D/AndroidRuntime( 7924): Shutting down VM
+11-29 22:17:34.945 I/ExoPlayerImpl( 7105): Init 250e95b [AndroidXMedia3/1.5.1] [generic_x86, AOSP TV on x86, Google, 30]
+11-29 22:17:34.968 I/NovaPlayer( 7105): play Sender 41
+11-29 22:17:35.844 I/NovaPlayer( 7105): READY Sender 41
+11-29 22:17:39.247 D/AndroidRuntime( 8061): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+11-29 22:17:39.249 I/AndroidRuntime( 8061): Using default boot image
+11-29 22:17:39.249 I/AndroidRuntime( 8061): Leaving lock profiling enabled
+11-29 22:17:39.877 D/AndroidRuntime( 8061): Calling main entry com.android.commands.monkey.Monkey
+11-29 22:17:41.187 I/ExoPlayerImpl( 7105): Release 250e95b [AndroidXMedia3/1.5.1] [generic_x86, AOSP TV on x86, Google, 30] [media3.common, media3.ui, media3.exoplayer, media3.decoder, media3.exoplayer.hls, media3.datasource, media3.extractor]
+11-29 22:17:41.260 W/ExoPlayerImplInternal( 7105): Ignoring messages sent after release.
+11-29 22:17:41.261 I/NovaUi  ( 7105): home ready LIVE=4000 MOVIE=25000 SERIES=3000
+11-29 22:17:41.581 I/NovaUi  ( 7105): browse LIVE ready n=4000
+11-29 22:17:43.052 I/ExoPlayerImpl( 7105): Init 8509dbc [AndroidXMedia3/1.5.1] [generic_x86, AOSP TV on x86, Google, 30]
+11-29 22:17:43.311 I/NovaPlayer( 7105): preview READY
+11-29 22:17:56.876 I/AndroidRuntime( 8061): VM exiting with result code 0.
+11-29 22:17:56.962 D/AndroidRuntime( 8763): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+11-29 22:17:56.964 I/AndroidRuntime( 8763): Using default boot image
+11-29 22:17:56.964 I/AndroidRuntime( 8763): Leaving lock profiling enabled
+11-29 22:17:57.087 D/AndroidRuntime( 8763): Calling main entry com.android.commands.input.Input
+11-29 22:17:57.092 D/AndroidRuntime( 8763): Shutting down VM
+11-29 22:17:58.488 D/AndroidRuntime( 8824): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+11-29 22:17:58.496 I/AndroidRuntime( 8824): Using default boot image
+11-29 22:17:58.496 I/AndroidRuntime( 8824): Leaving lock profiling enabled
+11-29 22:17:58.599 D/AndroidRuntime( 8824): Calling main entry com.android.commands.input.Input
+11-29 22:17:58.627 D/AndroidRuntime( 8824): Shutting down VM
+11-29 22:17:59.360 I/ExoPlayerImpl( 7105): Release 8509dbc [AndroidXMedia3/1.5.1] [generic_x86, AOSP TV on x86, Google, 30] [media3.common, media3.ui, media3.exoplayer, media3.decoder, media3.exoplayer.hls, media3.datasource, media3.extractor]
+11-29 22:17:59.387 W/ExoPlayerImplInternal( 7105): Ignoring messages sent after release.
+11-29 22:18:02.137 D/AndroidRuntime( 8875): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+11-29 22:18:02.138 I/AndroidRuntime( 8875): Using default boot image
+11-29 22:18:02.138 I/AndroidRuntime( 8875): Leaving lock profiling enabled
+11-29 22:18:02.178 D/AndroidRuntime( 8875): Calling main entry com.android.commands.monkey.Monkey
+11-29 22:18:02.215 I/NovaUi  ( 7105): home ready LIVE=4000 MOVIE=25000 SERIES=3000
+11-29 22:18:04.432 I/NovaRepo( 7105): loaded LIVE n=4000 source=network ms=316
+11-29 22:18:05.146 I/NovaRepo( 7105): loaded MOVIE n=25000 source=network ms=702
+11-29 22:18:05.228 I/NovaRepo( 7105): loaded SERIES n=3000 source=network ms=82
+11-29 22:18:05.229 I/NovaUi  ( 7105): home ready LIVE=4000 MOVIE=25000 SERIES=3000
+11-29 22:18:05.487 I/NovaRepo( 7105): loaded LIVE n=4000 source=network ms=66
+11-29 22:18:05.944 I/NovaRepo( 7105): loaded MOVIE n=25000 source=network ms=457
+11-29 22:18:06.241 I/NovaRepo( 7105): loaded SERIES n=3000 source=network ms=296
+11-29 22:18:06.289 I/NovaUi  ( 7105): home ready LIVE=4000 MOVIE=25000 SERIES=3000
+11-29 22:18:06.945 I/NovaUi  ( 7105): browse SERIES ready n=3000
+11-29 22:18:16.260 I/AndroidRuntime( 8875): VM exiting with result code 0.
+11-29 22:18:16.479 D/AndroidRuntime( 8938): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+11-29 22:18:16.480 I/AndroidRuntime( 8938): Using default boot image
+11-29 22:18:16.480 I/AndroidRuntime( 8938): Leaving lock profiling enabled
+11-29 22:18:16.519 D/AndroidRuntime( 8938): Calling main entry com.android.commands.input.Input
+11-29 22:18:16.528 D/AndroidRuntime( 8938): Shutting down VM
+11-29 22:18:17.793 D/AndroidRuntime( 8953): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+11-29 22:18:17.794 I/AndroidRuntime( 8953): Using default boot image
+11-29 22:18:17.794 I/AndroidRuntime( 8953): Leaving lock profiling enabled
+11-29 22:18:17.840 D/AndroidRuntime( 8953): Calling main entry com.android.commands.input.Input
+11-29 22:18:17.862 D/AndroidRuntime( 8953): Shutting down VM
+11-29 22:18:21.201 D/AndroidRuntime( 9144): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+11-29 22:18:21.202 I/AndroidRuntime( 9144): Using default boot image
+11-29 22:18:21.202 I/AndroidRuntime( 9144): Leaving lock profiling enabled
+11-29 22:18:21.245 D/AndroidRuntime( 9144): Calling main entry com.android.commands.monkey.Monkey
+11-29 22:18:21.329 I/NovaUi  ( 7105): home ready LIVE=4000 MOVIE=25000 SERIES=3000
+11-29 22:18:23.398 I/NovaRepo( 7105): loaded LIVE n=30000 source=disk ms=498
+11-29 22:18:23.816 I/NovaRepo( 7105): loaded MOVIE n=25000 source=disk ms=373
+11-29 22:18:23.841 I/NovaRepo( 7105): loaded SERIES n=5000 source=disk ms=25
+11-29 22:18:23.867 I/NovaUi  ( 7105): home ready LIVE=30000 MOVIE=25000 SERIES=5000
+11-29 22:18:28.864 I/NovaUi  ( 7105): browse SERIES ready n=5000
+11-29 22:18:34.838 I/AndroidRuntime( 9144): VM exiting with result code 0.
+11-29 22:18:34.953 D/AndroidRuntime( 9286): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+11-29 22:18:34.955 I/AndroidRuntime( 9286): Using default boot image
+11-29 22:18:34.955 I/AndroidRuntime( 9286): Leaving lock profiling enabled
+11-29 22:18:34.999 D/AndroidRuntime( 9286): Calling main entry com.android.commands.input.Input
+11-29 22:18:35.003 D/AndroidRuntime( 9286): Shutting down VM
+11-29 22:18:36.256 D/AndroidRuntime( 9301): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+11-29 22:18:36.257 I/AndroidRuntime( 9301): Using default boot image
+11-29 22:18:36.257 I/AndroidRuntime( 9301): Leaving lock profiling enabled
+11-29 22:18:36.296 D/AndroidRuntime( 9301): Calling main entry com.android.commands.input.Input
+11-29 22:18:36.313 D/AndroidRuntime( 9301): Shutting down VM
+11-29 22:18:39.625 D/AndroidRuntime( 9319): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+11-29 22:18:39.626 I/AndroidRuntime( 9319): Using default boot image
+11-29 22:18:39.626 I/AndroidRuntime( 9319): Leaving lock profiling enabled
+11-29 22:18:39.664 D/AndroidRuntime( 9319): Calling main entry com.android.commands.monkey.Monkey
+11-29 22:18:39.695 I/NovaUi  ( 7105): home ready LIVE=30000 MOVIE=25000 SERIES=5000
+11-29 22:18:41.834 I/NovaRepo( 7105): loaded LIVE n=4000 source=disk ms=12
+11-29 22:18:41.988 I/NovaRepo( 7105): loaded MOVIE n=25000 source=disk ms=73
+11-29 22:18:42.147 I/NovaRepo( 7105): loaded SERIES n=3000 source=disk ms=6
+11-29 22:18:42.157 I/NovaUi  ( 7105): home ready LIVE=4000 MOVIE=25000 SERIES=3000
+11-29 22:18:44.449 I/NovaUi  ( 7105): browse MOVIE ready n=25000
+11-29 22:18:44.893 I/NovaUi  ( 7105): detail resume pos=0
+11-29 22:18:44.894 I/NovaUi  ( 7105): detail resume pos=0
+11-29 22:18:45.733 I/ExoPlayerImpl( 7105): Init 7441a7 [AndroidXMedia3/1.5.1] [generic_x86, AOSP TV on x86, Google, 30]
+11-29 22:18:45.742 I/NovaPlayer( 7105): play Film 1 (2001)
+11-29 22:18:45.851 I/NovaPlayer( 7105): seek to 0
+11-29 22:18:45.984 I/NovaPlayer( 7105): seek to 0
+11-29 22:18:46.477 I/NovaPlayer( 7105): seek to 0
+11-29 22:18:46.725 I/NovaPlayer( 7105): READY Film 1 (2001)
+11-29 22:18:50.081 I/NovaPlayer( 7105): READY Film 1 (2001)
+11-29 22:18:57.605 I/AndroidRuntime( 9319): VM exiting with result code 0.
+11-29 22:18:57.934 D/AndroidRuntime( 9623): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+11-29 22:18:57.950 I/AndroidRuntime( 9623): Using default boot image
+11-29 22:18:57.950 I/AndroidRuntime( 9623): Leaving lock profiling enabled
+11-29 22:18:58.069 D/AndroidRuntime( 9623): Calling main entry com.android.commands.input.Input
+11-29 22:18:58.071 D/AndroidRuntime( 9623): Shutting down VM
+11-29 22:18:59.421 D/AndroidRuntime( 9677): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+11-29 22:18:59.425 I/AndroidRuntime( 9677): Using default boot image
+11-29 22:18:59.425 I/AndroidRuntime( 9677): Leaving lock profiling enabled
+11-29 22:18:59.600 D/AndroidRuntime( 9677): Calling main entry com.android.commands.input.Input
+11-29 22:18:59.606 D/AndroidRuntime( 9677): Shutting down VM
+11-29 22:19:03.011 D/AndroidRuntime( 9780): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+11-29 22:19:03.012 I/AndroidRuntime( 9780): Using default boot image
+11-29 22:19:03.012 I/AndroidRuntime( 9780): Leaving lock profiling enabled
+11-29 22:19:03.072 D/AndroidRuntime( 9780): Calling main entry com.android.commands.monkey.Monkey
+11-29 22:19:03.512 I/NovaUi  ( 7105): home ready LIVE=4000 MOVIE=25000 SERIES=3000
+11-29 22:19:04.137 I/ExoPlayerImpl( 7105): Release 7441a7 [AndroidXMedia3/1.5.1] [generic_x86, AOSP TV on x86, Google, 30] [media3.common, media3.ui, media3.exoplayer, media3.decoder, media3.exoplayer.hls, media3.datasource, media3.extractor]
+11-29 22:19:04.153 W/ExoPlayerImplInternal( 7105): Ignoring messages sent after release.
+11-29 22:19:07.272 I/NovaRepo( 7105): loaded LIVE n=30000 source=disk ms=165
+11-29 22:19:07.330 I/NovaRepo( 7105): loaded MOVIE n=25000 source=disk ms=50
+11-29 22:19:07.492 I/NovaRepo( 7105): loaded SERIES n=5000 source=disk ms=59
+11-29 22:19:07.497 I/NovaUi  ( 7105): home ready LIVE=30000 MOVIE=25000 SERIES=5000
+11-29 22:19:16.703 I/AndroidRuntime( 9780): VM exiting with result code 0.
+11-29 22:19:16.756 D/AndroidRuntime( 9827): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+11-29 22:19:16.757 I/AndroidRuntime( 9827): Using default boot image
+11-29 22:19:16.757 I/AndroidRuntime( 9827): Leaving lock profiling enabled
+11-29 22:19:16.798 D/AndroidRuntime( 9827): Calling main entry com.android.commands.input.Input
+11-29 22:19:16.799 D/AndroidRuntime( 9827): Shutting down VM
+11-29 22:19:18.047 D/AndroidRuntime( 9840): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+11-29 22:19:18.048 I/AndroidRuntime( 9840): Using default boot image
+11-29 22:19:18.048 I/AndroidRuntime( 9840): Leaving lock profiling enabled
+11-29 22:19:18.087 D/AndroidRuntime( 9840): Calling main entry com.android.commands.input.Input
+11-29 22:19:18.089 D/AndroidRuntime( 9840): Shutting down VM
