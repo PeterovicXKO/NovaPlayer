@@ -1,14 +1,21 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <style name="Theme.Nova" parent="Theme.AppCompat.NoActionBar">
-        <item name="android:windowBackground">@color/bg_dark</item>
+        <item name="android:windowBackground">@drawable/bg_app</item>
         <item name="colorPrimary">@color/accent</item>
+        <item name="alertDialogTheme">@style/NovaDialog</item>
         <item name="colorPrimaryDark">@color/bg_dark</item>
         <item name="colorAccent">@color/accent</item>
         <item name="android:windowFullscreen">true</item>
         <item name="android:textColorPrimary">@color/text_primary</item>
         <item name="android:textColorSecondary">@color/text_secondary</item>
         <item name="android:windowAnimationStyle">@style/NovaWindowAnim</item>
+    </style>
+
+    <style name="NovaDialog" parent="Theme.AppCompat.Dialog.Alert">
+        <item name="colorAccent">@color/accent</item>
+        <item name="android:windowBackground">@drawable/bg_dialog</item>
+        <item name="android:textColorPrimary">@color/text_primary</item>
     </style>
 
     <!-- weiche Überblendung zwischen den Bildschirmen -->

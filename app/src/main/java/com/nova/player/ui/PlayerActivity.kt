@@ -140,6 +140,12 @@ class PlayerActivity : AppCompatActivity() {
         fromStart = false
     }
 
+    override fun onPause() {
+        super.onPause()
+        // schon hier speichern: die Detailseite liest die Position, bevor onStop läuft
+        savePosition()
+    }
+
     override fun onStop() {
         super.onStop()
         handler.removeCallbacksAndMessages(null)
@@ -316,24 +322,32 @@ class PlayerActivity : AppCompatActivity() {
 
     // ---------------------------------------------------------------- Fernbedienung
     override fun dispatchKeyEvent(event: KeyEvent): Boolean {
-        val item = current
-        if (event.action == KeyEvent.ACTION_DOWN && item != null && ::playerView.isInitialized) {
-            val controllerVisible = playerView.isControllerFullyVisible
-            when (event.keyCode) {
-                KeyEvent.KEYCODE_CHANNEL_UP -> { zap(-1); return true }
-                KeyEvent.KEYCODE_CHANNEL_DOWN -> { zap(1); return true }
-                KeyEvent.KEYCODE_MENU -> { showOptions(); return true }
-                KeyEvent.KEYCODE_DPAD_UP -> if (item.live && !controllerVisible) { zap(-1); return true }
-                KeyEvent.KEYCODE_DPAD_DOWN -> if (item.live && !controllerVisible) { zap(1); return true }
-                KeyEvent.KEYCODE_DPAD_LEFT, KeyEvent.KEYCODE_MEDIA_REWIND ->
-                    if (!item.live && !controllerVisible) { seekBy(-10_000); return true }
-                KeyEvent.KEYCODE_DPAD_RIGHT, KeyEvent.KEYCODE_MEDIA_FAST_FORWARD ->
-                    if (!item.live && !controllerVisible) { seekBy(10_000); return true }
-                KeyEvent.KEYCODE_DPAD_CENTER, KeyEvent.KEYCODE_ENTER ->
-                    if (item.live && !controllerVisible) { showInfo(item); return true }
-            }
-        }
         if (!::playerView.isInitialized) return super.dispatchKeyEvent(event)
+        val item = current
+        if (item != null) {
+            // Wichtig: Drücken UND Loslassen selbst verbrauchen. Sonst blendet die Steuerleiste
+            // sich beim Loslassen ein und blockiert den nächsten Tastendruck.
+            val down = event.action == KeyEvent.ACTION_DOWN
+            val first = down && event.repeatCount == 0
+            val controllerVisible = playerView.isControllerFullyVisible
+            val handled = when (event.keyCode) {
+                KeyEvent.KEYCODE_CHANNEL_UP -> { if (first) zap(-1); true }
+                KeyEvent.KEYCODE_CHANNEL_DOWN -> { if (first) zap(1); true }
+                KeyEvent.KEYCODE_MENU -> { if (first) showOptions(); true }
+                KeyEvent.KEYCODE_DPAD_UP ->
+                    if (item.live && !controllerVisible) { if (first) zap(-1); true } else false
+                KeyEvent.KEYCODE_DPAD_DOWN ->
+                    if (item.live && !controllerVisible) { if (first) zap(1); true } else false
+                KeyEvent.KEYCODE_DPAD_LEFT, KeyEvent.KEYCODE_MEDIA_REWIND ->
+                    if (!item.live && !controllerVisible) { if (down) seekBy(-10_000); true } else false
+                KeyEvent.KEYCODE_DPAD_RIGHT, KeyEvent.KEYCODE_MEDIA_FAST_FORWARD ->
+                    if (!item.live && !controllerVisible) { if (down) seekBy(10_000); true } else false
+                KeyEvent.KEYCODE_DPAD_CENTER, KeyEvent.KEYCODE_ENTER ->
+                    if (item.live && !controllerVisible) { if (first) showInfo(item); true } else false
+                else -> false
+            }
+            if (handled) return true
+        }
         return playerView.dispatchKeyEvent(event) || super.dispatchKeyEvent(event)
     }
 
@@ -345,6 +359,7 @@ class PlayerActivity : AppCompatActivity() {
         if (target < 0) target = 0
         if (dur > 0 && target > dur - 2000) target = (dur - 2000).coerceAtLeast(0)
         p.seekTo(target)
+        Log.i(TAG, "seek to " + target)
         seekInfo.text = (if (ms > 0) "▶▶  " else "◀◀  ") + formatTime(target) +
             (if (dur > 0) "  /  " + formatTime(dur) else "")
         seekInfo.visible(true)

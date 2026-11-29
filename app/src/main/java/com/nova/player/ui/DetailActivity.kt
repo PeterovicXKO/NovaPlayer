@@ -127,6 +127,7 @@ class DetailActivity : AppCompatActivity() {
 
     private fun updateResume() {
         val pos = repo.store.position(pid, item.key)
+        android.util.Log.i("NovaUi", "detail resume pos=" + pos)
         btnResume.visible(pos > 0)
         if (pos > 0) btnResume.text = "⏯  Fortsetzen (${formatTime(pos)})"
     }

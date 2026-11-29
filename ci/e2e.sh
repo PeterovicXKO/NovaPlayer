@@ -102,7 +102,11 @@ sleep 4
 shot live_vollbild
 key KEYCODE_DPAD_DOWN
 wait_log NovaPlayer "READY Sender" 2 25 || fail "Senderwechsel (Zappen) funktioniert nicht"
-sleep 3
+# direkt hintereinander weiterzappen muss ohne Wartezeit gehen
+key KEYCODE_DPAD_DOWN
+wait_log NovaPlayer "READY Sender" 3 25 || fail "Zweiter Senderwechsel direkt danach funktioniert nicht"
+key KEYCODE_DPAD_UP
+wait_log NovaPlayer "READY Sender" 4 25 || fail "Senderwechsel zurück funktioniert nicht"
 shot live_zappen
 key KEYCODE_MENU
 sleep 2
@@ -130,10 +134,12 @@ sleep 6
 shot film_laeuft
 key KEYCODE_DPAD_RIGHT KEYCODE_DPAD_RIGHT KEYCODE_DPAD_RIGHT
 shot film_spulen
+[ "$(logcount NovaPlayer 'seek to')" -ge 3 ] || fail "Mehrfaches Spulen funktioniert nicht ($(logcount NovaPlayer 'seek to') von 3)"
 sleep 6
 key KEYCODE_BACK
 sleep 3
 shot film_fortsetzen
+adb logcat -d -s NovaUi | grep "detail resume pos=" | tail -1 | grep -q "pos=[1-9]" || fail "Fortsetzen wird nach dem Zurückgehen nicht angeboten"
 key KEYCODE_BACK
 sleep 2
 key KEYCODE_BACK
