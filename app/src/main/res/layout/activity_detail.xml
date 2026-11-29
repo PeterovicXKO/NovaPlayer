@@ -8,7 +8,7 @@
         android:id="@+id/backdrop"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
-        android:alpha="0.45"
+        android:alpha="0.55"
         android:scaleType="centerCrop" />
 
     <View
@@ -20,67 +20,70 @@
         android:layout_width="match_parent"
         android:layout_height="match_parent"
         android:orientation="horizontal"
-        android:paddingStart="48dp"
-        android:paddingTop="40dp"
-        android:paddingEnd="48dp"
-        android:paddingBottom="24dp">
+        android:paddingStart="44dp"
+        android:paddingTop="34dp"
+        android:paddingEnd="44dp"
+        android:paddingBottom="20dp">
 
         <ImageView
             android:id="@+id/poster"
-            android:layout_width="220dp"
-            android:layout_height="330dp"
+            android:layout_width="196dp"
+            android:layout_height="294dp"
             android:background="@drawable/bg_card"
             android:scaleType="centerCrop" />
 
         <LinearLayout
             android:layout_width="0dp"
             android:layout_height="match_parent"
-            android:layout_marginStart="36dp"
+            android:layout_marginStart="30dp"
             android:layout_weight="1"
+            android:clipChildren="false"
             android:orientation="vertical">
 
             <TextView
                 android:id="@+id/title"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
+                android:fontFamily="sans-serif-medium"
                 android:maxLines="2"
                 android:textColor="@color/text_primary"
-                android:textSize="32sp"
-                android:textStyle="bold" />
+                android:textSize="28sp" />
 
             <TextView
                 android:id="@+id/meta"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="6dp"
+                android:layout_marginTop="4dp"
+                android:singleLine="true"
                 android:textColor="@color/accent"
-                android:textSize="15sp" />
+                android:textSize="14sp" />
 
             <TextView
                 android:id="@+id/plot"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="14dp"
+                android:layout_marginTop="10dp"
                 android:ellipsize="end"
-                android:lineSpacingExtra="4dp"
-                android:maxLines="5"
+                android:lineSpacingExtra="3dp"
+                android:maxLines="4"
                 android:textColor="#E6FFFFFF"
-                android:textSize="15sp" />
+                android:textSize="14sp" />
 
             <TextView
                 android:id="@+id/cast"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="8dp"
+                android:layout_marginTop="6dp"
                 android:ellipsize="end"
                 android:maxLines="2"
                 android:textColor="@color/text_secondary"
-                android:textSize="13sp" />
+                android:textSize="12sp" />
 
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="20dp"
+                android:layout_marginTop="16dp"
+                android:clipChildren="false"
                 android:gravity="center_vertical"
                 android:orientation="horizontal">
 
@@ -101,8 +104,8 @@
 
                 <ProgressBar
                     android:id="@+id/loading"
-                    android:layout_width="32dp"
-                    android:layout_height="32dp"
+                    android:layout_width="28dp"
+                    android:layout_height="28dp"
                     android:indeterminateTint="@color/accent"
                     android:visibility="gone" />
             </LinearLayout>
@@ -111,7 +114,7 @@
                 android:id="@+id/seasons"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="20dp"
+                android:layout_marginTop="16dp"
                 android:clipToPadding="false"
                 android:scrollbars="none"
                 android:visibility="gone" />
@@ -120,7 +123,7 @@
                 android:id="@+id/episodes"
                 android:layout_width="match_parent"
                 android:layout_height="0dp"
-                android:layout_marginTop="10dp"
+                android:layout_marginTop="8dp"
                 android:layout_weight="1"
                 android:scrollbars="none"
                 android:visibility="gone" />

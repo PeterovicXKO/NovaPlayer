@@ -8,19 +8,29 @@
         <item name="android:windowFullscreen">true</item>
         <item name="android:textColorPrimary">@color/text_primary</item>
         <item name="android:textColorSecondary">@color/text_secondary</item>
+        <item name="android:windowAnimationStyle">@style/NovaWindowAnim</item>
+    </style>
+
+    <!-- weiche Überblendung zwischen den Bildschirmen -->
+    <style name="NovaWindowAnim" parent="@android:style/Animation.Activity">
+        <item name="android:activityOpenEnterAnimation">@android:anim/fade_in</item>
+        <item name="android:activityOpenExitAnimation">@android:anim/fade_out</item>
+        <item name="android:activityCloseEnterAnimation">@android:anim/fade_in</item>
+        <item name="android:activityCloseExitAnimation">@android:anim/fade_out</item>
     </style>
 
     <style name="NovaButton">
         <item name="android:layout_width">wrap_content</item>
         <item name="android:layout_height">wrap_content</item>
-        <item name="android:layout_marginEnd">14dp</item>
-        <item name="android:minHeight">52dp</item>
-        <item name="android:paddingStart">24dp</item>
-        <item name="android:paddingEnd">24dp</item>
+        <item name="android:layout_marginEnd">10dp</item>
+        <item name="android:minHeight">44dp</item>
+        <item name="android:paddingStart">18dp</item>
+        <item name="android:paddingEnd">20dp</item>
         <item name="android:gravity">center_vertical</item>
         <item name="android:background">@drawable/bg_button</item>
         <item name="android:textColor">@color/text_primary</item>
-        <item name="android:textSize">16sp</item>
+        <item name="android:textSize">15sp</item>
+        <item name="android:fontFamily">sans-serif-medium</item>
         <item name="android:drawablePadding">10dp</item>
         <item name="android:focusable">true</item>
         <item name="android:clickable">true</item>
@@ -42,8 +52,17 @@
     <style name="SettingRow" parent="NovaButton">
         <item name="android:layout_width">match_parent</item>
         <item name="android:layout_marginEnd">0dp</item>
-        <item name="android:layout_marginTop">12dp</item>
-        <item name="android:minHeight">60dp</item>
-        <item name="android:textSize">18sp</item>
+        <item name="android:layout_marginTop">7dp</item>
+        <item name="android:minHeight">42dp</item>
+        <item name="android:textSize">16sp</item>
+    </style>
+
+    <style name="Eyebrow">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:textColor">@color/accent</item>
+        <item name="android:textSize">11sp</item>
+        <item name="android:letterSpacing">0.18</item>
+        <item name="android:fontFamily">sans-serif-medium</item>
     </style>
 </resources>

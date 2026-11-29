@@ -1,10 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <color name="bg_dark">#FF070B16</color>
-    <color name="bg_panel">#CC111827</color>
-    <color name="accent">#FF00C2FF</color>
-    <color name="accent2">#FF7C4DFF</color>
-    <color name="gold">#FFFFC107</color>
-    <color name="text_primary">#FFFFFFFF</color>
-    <color name="text_secondary">#FF94A3B8</color>
+    <color name="bg_dark">#FF060912</color>
+    <color name="surface">#FF0F1626</color>
+    <color name="line">#22FFFFFF</color>
+    <color name="accent">#FF22D3EE</color>
+    <color name="accent2">#FF8B5CF6</color>
+    <color name="gold">#FFFBBF24</color>
+    <color name="green">#FF34D399</color>
+    <color name="text_primary">#FFF1F5F9</color>
+    <color name="text_secondary">#FF8B97AD</color>
 </resources>

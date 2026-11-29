@@ -3,6 +3,9 @@ plugins {
     id("org.jetbrains.kotlin.android")
 }
 
+// Jeder GitHub-Build bekommt eine höhere Versionsnummer -> Updates lassen sich drüberinstallieren
+val buildNumber = (System.getenv("GITHUB_RUN_NUMBER") ?: "1").toIntOrNull() ?: 1
+
 android {
     namespace = "com.nova.player"
     compileSdk = 35
@@ -11,15 +14,29 @@ android {
         applicationId = "com.nova.player"
         minSdk = 22          // Fire TV Stick (1./2. Gen) = Fire OS 5 / API 22
         targetSdk = 34
-        versionCode = 1
-        versionName = "1.0"
+        versionCode = 100 + buildNumber
+        versionName = "1.1.$buildNumber"
+    }
+
+    signingConfigs {
+        // Fester Schlüssel im Repo, damit jede neue APK als Update über die alte passt
+        create("nova") {
+            storeFile = file("nova.keystore")
+            storePassword = "novaplayer"
+            keyAlias = "nova"
+            keyPassword = "novaplayer"
+        }
     }
 
     buildTypes {
         release {
-            isMinifyEnabled = false
-            // Mit dem Debug-Schlüssel signiert -> direkt per Sideload installierbar
-            signingConfig = signingConfigs.getByName("debug")
+            isMinifyEnabled = true
+            isShrinkResources = true
+            proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
+            signingConfig = signingConfigs.getByName("nova")
+        }
+        debug {
+            signingConfig = signingConfigs.getByName("nova")
         }
     }
 
@@ -29,6 +46,10 @@ android {
     }
     kotlinOptions {
         jvmTarget = "17"
+    }
+
+    testOptions {
+        unitTests.isReturnDefaultValues = true
     }
 
     lint {
@@ -55,4 +76,7 @@ dependencies {
 
     implementation("com.squareup.okhttp3:okhttp:4.12.0")
     implementation("io.coil-kt:coil:2.7.0")
+    implementation("com.google.zxing:core:3.5.3")   // QR-Code für das Web-Panel
+
+    testImplementation("junit:junit:4.13.2")
 }

@@ -2,14 +2,17 @@
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:layout_marginTop="4dp"
-    android:layout_marginBottom="4dp"
-    android:background="@drawable/bg_item"
+    android:layout_marginTop="3dp"
+    android:layout_marginBottom="3dp"
+    android:background="@drawable/bg_row"
     android:clickable="true"
     android:focusable="true"
     android:gravity="center_vertical"
     android:orientation="horizontal"
-    android:padding="16dp">
+    android:paddingStart="16dp"
+    android:paddingTop="11dp"
+    android:paddingEnd="16dp"
+    android:paddingBottom="11dp">
 
     <LinearLayout
         android:layout_width="0dp"
@@ -21,33 +24,36 @@
             android:id="@+id/name"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
+            android:fontFamily="sans-serif-medium"
+            android:singleLine="true"
             android:textColor="@color/text_primary"
-            android:textSize="20sp"
-            android:textStyle="bold" />
+            android:textSize="17sp" />
 
         <TextView
             android:id="@+id/sub"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="2dp"
+            android:layout_marginTop="1dp"
             android:ellipsize="middle"
             android:singleLine="true"
             android:textColor="#CCFFFFFF"
-            android:textSize="13sp" />
+            android:textSize="12sp" />
     </LinearLayout>
 
     <TextView
         android:id="@+id/active"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
+        android:layout_marginStart="10dp"
         android:background="@drawable/bg_badge"
+        android:fontFamily="sans-serif-medium"
+        android:letterSpacing="0.1"
         android:paddingStart="10dp"
-        android:paddingTop="4dp"
+        android:paddingTop="3dp"
         android:paddingEnd="10dp"
-        android:paddingBottom="4dp"
+        android:paddingBottom="3dp"
         android:text="AKTIV"
-        android:textColor="@color/accent"
-        android:textSize="12sp"
-        android:textStyle="bold"
+        android:textColor="@color/green"
+        android:textSize="11sp"
         android:visibility="gone" />
 </LinearLayout>

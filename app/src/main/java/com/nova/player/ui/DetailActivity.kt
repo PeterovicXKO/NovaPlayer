@@ -69,10 +69,10 @@ class DetailActivity : AppCompatActivity() {
         loading = findViewById(R.id.loading)
 
         listOf(btnPlay, btnResume, btnFav).forEach { it.focusScale(1.06f) }
+        poster.rounded(12f)
 
         title.text = item.name
         poster.load(item.logo) {
-            crossfade(true)
             placeholder(R.drawable.ph_poster)
             error(R.drawable.ph_poster)
             fallback(R.drawable.ph_poster)
@@ -118,6 +118,7 @@ class DetailActivity : AppCompatActivity() {
                 val info = withContext(Dispatchers.IO) { api.vodInfo(sid) }
                 showInfo(info.plot, info.genre, info.cast, info.director, info.rating, info.duration, info.year, info.backdrop)
             } catch (e: Exception) {
+                // Zusatzinfos sind optional – der Film lässt sich trotzdem abspielen
             } finally {
                 loading.visible(false)
             }
@@ -131,7 +132,7 @@ class DetailActivity : AppCompatActivity() {
     }
 
     private fun playMovie(fromStart: Boolean) {
-        repo.queue = listOf(item.toPlayItem())
+        repo.queue = listOf(repo.playItem(item))
         PlayerActivity.start(this, 0, fromStart)
     }
 
@@ -222,6 +223,6 @@ class DetailActivity : AppCompatActivity() {
             director?.let { "Regie: $it" },
             castText?.let { "Mit: $it" }
         ).joinToString("\n")
-        if (!back.isNullOrBlank()) backdrop.load(back) { crossfade(true) }
+        if (!back.isNullOrBlank()) backdrop.load(back)
     }
 }

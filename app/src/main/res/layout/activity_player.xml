@@ -23,25 +23,25 @@
         android:background="@drawable/bg_info"
         android:gravity="center_vertical"
         android:orientation="horizontal"
-        android:paddingStart="48dp"
-        android:paddingTop="32dp"
-        android:paddingEnd="48dp"
-        android:paddingBottom="56dp"
+        android:paddingStart="44dp"
+        android:paddingTop="26dp"
+        android:paddingEnd="44dp"
+        android:paddingBottom="60dp"
         android:visibility="gone">
 
         <TextView
             android:id="@+id/infoNumber"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginEnd="20dp"
+            android:layout_marginEnd="16dp"
+            android:fontFamily="sans-serif-light"
             android:textColor="@color/accent"
-            android:textSize="40sp"
-            android:textStyle="bold" />
+            android:textSize="38sp" />
 
         <ImageView
             android:id="@+id/infoLogo"
-            android:layout_width="84dp"
-            android:layout_height="60dp"
+            android:layout_width="74dp"
+            android:layout_height="52dp"
             android:background="@drawable/bg_logo"
             android:padding="4dp"
             android:scaleType="fitCenter" />
@@ -49,7 +49,7 @@
         <LinearLayout
             android:layout_width="0dp"
             android:layout_height="wrap_content"
-            android:layout_marginStart="18dp"
+            android:layout_marginStart="16dp"
             android:layout_weight="1"
             android:orientation="vertical">
 
@@ -58,21 +58,46 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:ellipsize="end"
+                android:fontFamily="sans-serif-medium"
                 android:singleLine="true"
                 android:textColor="#FFFFFFFF"
-                android:textSize="24sp"
-                android:textStyle="bold" />
+                android:textSize="21sp" />
 
             <TextView
                 android:id="@+id/infoEpg"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="4dp"
-                android:lineSpacingExtra="4dp"
+                android:layout_marginTop="3dp"
+                android:lineSpacingExtra="3dp"
                 android:textColor="#E6FFFFFF"
-                android:textSize="15sp" />
+                android:textSize="13sp" />
         </LinearLayout>
+
+        <TextClock
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="16dp"
+            android:fontFamily="sans-serif-light"
+            android:format12Hour="HH:mm"
+            android:format24Hour="HH:mm"
+            android:textColor="#FFFFFFFF"
+            android:textSize="26sp" />
     </LinearLayout>
+
+    <TextView
+        android:id="@+id/seekInfo"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center_horizontal|bottom"
+        android:layout_marginBottom="70dp"
+        android:background="@drawable/bg_badge"
+        android:paddingStart="18dp"
+        android:paddingTop="9dp"
+        android:paddingEnd="18dp"
+        android:paddingBottom="9dp"
+        android:textColor="#FFFFFFFF"
+        android:textSize="18sp"
+        android:visibility="gone" />
 
     <TextView
         android:id="@+id/errorText"
@@ -81,8 +106,8 @@
         android:layout_gravity="center"
         android:background="@drawable/bg_badge"
         android:gravity="center"
-        android:padding="20dp"
+        android:padding="18dp"
         android:textColor="#FFFFFFFF"
-        android:textSize="18sp"
+        android:textSize="16sp"
         android:visibility="gone" />
 </FrameLayout>

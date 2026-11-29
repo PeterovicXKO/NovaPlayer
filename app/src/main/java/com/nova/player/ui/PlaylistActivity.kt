@@ -1,9 +1,9 @@
 package com.nova.player.ui
 
-import android.net.Uri
 import android.os.Bundle
 import android.view.View
 import android.widget.EditText
+import android.widget.ImageView
 import android.widget.TextView
 import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
@@ -14,14 +14,16 @@ import com.nova.player.App
 import com.nova.player.R
 import com.nova.player.data.Net
 import com.nova.player.data.Playlist
-import com.nova.player.data.Settings
+import com.nova.player.data.Repository
 import com.nova.player.data.XtreamApi
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
-import java.util.UUID
 
-/** Playlists verwalten: M3U-URL oder Xtream-Codes hinzufügen, wählen, löschen. */
+/**
+ * Playlists verwalten. Rechts steht das Web-Panel: QR-Code scannen oder Adresse am
+ * Handy/PC öffnen, Geräte-Code eingeben und die Playlist bequem dort eintippen.
+ */
 class PlaylistActivity : AppCompatActivity() {
 
     private val repo get() = App.repo
@@ -30,6 +32,15 @@ class PlaylistActivity : AppCompatActivity() {
     private lateinit var empty: TextView
     private lateinit var btnAddM3u: View
     private lateinit var btnAddXtream: View
+    private var startedEmpty = false
+
+    private val storeListener: () -> Unit = {
+        if (startedEmpty && repo.store.playlists().isNotEmpty()) {
+            // erste Playlist kam über das Web-Panel -> direkt zur Startseite
+            toast("Playlist empfangen")
+            finish()
+        } else reload()
+    }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -45,7 +56,7 @@ class PlaylistActivity : AppCompatActivity() {
         adapter = PlaylistAdapter(
             onClick = { p ->
                 if (repo.store.activeId != p.id) {
-                    repo.store.activeId = p.id
+                    repo.store.activate(p.id)
                     repo.invalidate()
                 }
                 finish()
@@ -58,7 +69,35 @@ class PlaylistActivity : AppCompatActivity() {
 
         btnAddM3u.setOnClickListener { showAddDialog(xtream = false) }
         btnAddXtream.setOnClickListener { showAddDialog(xtream = true) }
+
+        startedEmpty = repo.store.playlists().isEmpty()
+        setupPanel()
         reload()
+        repo.store.addListener(storeListener)
+    }
+
+    override fun onDestroy() {
+        repo.store.removeListener(storeListener)
+        super.onDestroy()
+    }
+
+    private fun setupPanel() {
+        val url = findViewById<TextView>(R.id.panelUrl)
+        val code = findViewById<TextView>(R.id.panelCode)
+        val qr = findViewById<ImageView>(R.id.qr)
+        qr.rounded(10f)
+        val addr = App.panel.address()
+        val pin = App.panel.pin
+        code.text = spacedCode(pin)
+        if (addr == null) {
+            url.text = "Kein Netzwerk gefunden"
+            qr.visible(false)
+            return
+        }
+        url.text = addr.removePrefix("http://")
+        val size = (150 * resources.displayMetrics.density).toInt()
+        val bmp = qrBitmap("$addr/?pin=$pin", size)
+        if (bmp != null) qr.setImageBitmap(bmp) else qr.visible(false)
     }
 
     private fun reload() {
@@ -73,11 +112,7 @@ class PlaylistActivity : AppCompatActivity() {
         AlertDialog.Builder(this)
             .setTitle("Playlist löschen?")
             .setMessage("„${p.name}“ wird entfernt. Favoriten dieser Playlist gehen verloren.")
-            .setPositiveButton("Löschen") { _, _ ->
-                repo.store.remove(p.id)
-                repo.invalidate()
-                reload()
-            }
+            .setPositiveButton("Löschen") { _, _ -> repo.deletePlaylist(p.id) }
             .setNegativeButton("Abbrechen", null)
             .show()
     }
@@ -113,38 +148,19 @@ class PlaylistActivity : AppCompatActivity() {
                         toast("Bitte Server, Benutzername und Passwort eingeben")
                         return@setOnClickListener
                     }
-                    val host = Uri.parse(if (s.startsWith("http")) s else "http://$s").host ?: s
-                    playlist = Playlist(UUID.randomUUID().toString(), n.ifEmpty { host }, Playlist.TYPE_XTREAM,
-                        server = s, username = u, password = pw)
+                    playlist = Repository.xtreamPlaylist(s, u, pw, n)
                 } else {
                     val raw = url.text.toString().trim()
                     if (raw.isEmpty()) {
                         toast("Bitte eine Playlist-URL eingeben")
                         return@setOnClickListener
                     }
-                    val fixed = if (raw.startsWith("http://") || raw.startsWith("https://")) raw else "http://$raw"
-                    playlist = xtreamFromUrl(fixed, n)
-                        ?: Playlist(UUID.randomUUID().toString(), n.ifEmpty { "Meine Playlist" }, Playlist.TYPE_M3U, url = fixed)
+                    playlist = Repository.playlistFromUrl(raw, n)
                 }
                 verifyAndSave(playlist, dlg)
             }
         }
         dlg.show()
-    }
-
-    /** get.php?username=…&password=… Links werden automatisch als Xtream erkannt (mit Kategorien, EPG, Serien). */
-    private fun xtreamFromUrl(url: String, name: String): Playlist? {
-        return try {
-            val uri = Uri.parse(url)
-            if (!(uri.path ?: "").endsWith("get.php")) return null
-            val u = uri.getQueryParameter("username") ?: return null
-            val p = uri.getQueryParameter("password") ?: return null
-            val server = "${uri.scheme}://${uri.encodedAuthority}"
-            Playlist(UUID.randomUUID().toString(), name.ifEmpty { uri.host ?: "Xtream" }, Playlist.TYPE_XTREAM,
-                server = server, username = u, password = p)
-        } catch (e: Exception) {
-            null
-        }
     }
 
     private fun verifyAndSave(p: Playlist, dlg: AlertDialog) {
@@ -159,7 +175,7 @@ class PlaylistActivity : AppCompatActivity() {
         lifecycleScope.launch {
             try {
                 withContext(Dispatchers.IO) {
-                    XtreamApi(Net.http, p.server, p.username, p.password, Settings.liveFormat).account()
+                    XtreamApi(Net.http, p.server, p.username, p.password).account()
                 }
                 dlg.dismiss()
                 save(p)
@@ -172,8 +188,8 @@ class PlaylistActivity : AppCompatActivity() {
     }
 
     private fun save(p: Playlist) {
+        startedEmpty = false
         repo.store.add(p)
-        repo.store.activeId = p.id
         repo.invalidate()
         toast("Playlist „${p.name}“ gespeichert")
         finish()

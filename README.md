@@ -2,47 +2,58 @@
 
 Native Android-TV-App (Kotlin + Media3/ExoPlayer), optimiert für die Fire-TV-Fernbedienung.
 
+**Aktuelle APK (immer die neueste Version):**
+`https://github.com/PeterovicXKO/NovaPlayer/releases/latest/download/NovaPlayer.apk`
+
 ## Funktionen
-- **Playlists:** M3U/M3U8-URL **und** Xtream Codes (Server, Benutzer, Passwort), mehrere Playlists, umschaltbar
+- **Playlists:** M3U/M3U8-Link, Xtream Codes oder hochgeladene M3U-Datei; mehrere Playlists, umschaltbar
+- **Web-Panel (wie bei IBO Player, aber ohne Cloud):** Die App zeigt eine Adresse, einen QR-Code und einen
+  sechsstelligen Geräte-Code. Am Handy oder PC im selben WLAN öffnen, Code eingeben, Playlist eintippen – fertig.
 - `get.php?username=…&password=…`-Links werden automatisch als Xtream erkannt → Kategorien, EPG, Serien
-- **Startseite:** große Kacheln Live TV / Filme / Serien, Uhrzeit, Ablaufdatum des Abos
-- **Live TV:** Kategorien links, Kanalliste mit Logos, **Vorschaufenster mit EPG** (Jetzt/Danach)
-- **Filme & Serien:** Poster-Raster, Detailseite mit Handlung, Bewertung, Besetzung, Hintergrundbild
-- **Serien:** Staffel-Auswahl, Episodenliste, nächste Episode startet automatisch
-- **Suche**, **Favoriten** (OK lange drücken), **Weiterschauen** (Position wird gespeichert)
-- **Player:** HLS, MPEG-TS, MP4, MKV · **Untertitel** (eingebettet, WebVTT, SRT/ASS in MKV) · **Audiospur-Wahl** · Bildformat (Einpassen/Strecken/Zoom) · Untertitelgröße
-- Automatischer Fallback TS → HLS, wenn ein Stream nicht startet
+- **Startseite:** Kacheln Live TV / Filme / Serien, Uhrzeit, Ablaufdatum des Abos
+- **Live TV:** Kategorien, Senderliste mit Logos, Vorschaufenster mit Programm (Jetzt/Danach)
+- **Filme & Serien:** Poster-Raster, Detailseite, Staffeln/Episoden, nächste Episode automatisch
+- **Suche**, **Favoriten** (OK lange drücken), **Weiterschauen**
+- **Player:** HLS, MPEG-TS, MP4, MKV · Untertitel · Audiospur-Wahl · Bildformat · automatisches Neuverbinden
 
 ## Bedienung im Player
 | Taste | Funktion |
 |---|---|
 | ▲ / ▼ oder CH+ / CH− | Sender wechseln (Live) |
-| ◀ / ▶ | 10 s zurück/vor (Filme, Serien) |
-| OK | Steuerleiste / Senderinfo |
+| ◀ / ▶ | 10 s zurück/vor (Filme, Serien), mehrfach drücken möglich |
+| OK | Senderinfo (Live) bzw. Steuerleiste (Filme) |
 | MENÜ (☰) | Audiospur, Untertitel, Bildformat, Untertitelgröße |
-| Zurück | Leiste ausblenden / Player schließen |
+| Zurück | Player schließen |
 
-## APK bauen
+## Was für Tempo und Stabilität getan wurde
+- Xtream-Listen werden **gestreamt** gelesen statt komplett in den Speicher geladen (vorher Absturzgefahr bei großen Anbietern)
+- Kataloge werden auf dem Gerät **zwischengespeichert** – ab dem zweiten Start sind die Listen sofort da („Neu laden“ holt frische Daten)
+- Videopuffer hat eine **Speicher-Obergrenze**, passend zum Gerät
+- Bilder werden klein dekodiert und auf Platte gepuffert; tote Logo-Server bremsen nicht mehr
+- Livestreams verbinden sich bei Abbrüchen **automatisch neu**
+- Absturzberichte landen unter *Einstellungen* und im Web-Panel
 
-### Variante A – ohne eigene Software (GitHub Actions)
-1. Neues (privates) Repository auf GitHub anlegen.
-2. Den kompletten Inhalt dieses Ordners hochladen (inkl. `.github`-Ordner).
-3. Im Repo auf **Actions** → „Build APK“ → warten (ca. 5 Min.).
-4. Unten bei **Artifacts** `NovaPlayer-APK` herunterladen → enthält `NovaPlayer.apk`.
+## Automatische Tests
+Jeder Build läuft durch GitHub Actions:
+1. Unit-Tests (M3U-Parser, Katalog-Cache, Web-Panel-Server)
+2. Start im **Android-TV-Emulator** mit einem nachgebauten Anbieter (4.000 Sender, 25.000 Filme, 3.000 Serien,
+   dazu eine M3U mit 60.000 Einträgen): Web-Panel, Live-Vorschau, Vollbild, Zappen, Film mit Spulen/Fortsetzen,
+   Serien, Datei-Upload, Neustart aus dem Cache und ein Zufallstest mit über 1.400 Tastendrücken
+3. Nur wenn alles besteht, wird die APK als Release veröffentlicht.
 
-### Variante B – Android Studio
-Ordner öffnen → warten, bis Gradle synchronisiert ist → **Build › Build App Bundle(s)/APK(s) › Build APK(s)**.
-Ergebnis: `app/build/outputs/apk/…`
+Bildschirmfotos und Bericht des letzten Laufs liegen im Branch `ci-results`.
 
 ## Auf den Fire TV installieren
-1. Fire TV: *Einstellungen › Mein Fire TV › Entwickleroptionen* → **Apps unbekannter Herkunft** für „Downloader“ erlauben
-   (Entwickleroptionen erscheinen nach 7× Klick auf *Info › Name des Geräts*).
-2. App **Downloader** installieren, APK-Link eingeben (z. B. von Google Drive/Dropbox) → installieren.
-   Alternativ per ADB: `adb connect <IP-des-FireTV>` und `adb install NovaPlayer.apk`.
+1. *Einstellungen › Mein Fire TV › Info* → 7× OK auf den Gerätenamen → Entwickleroptionen erscheinen
+2. App **Downloader** installieren und unter *Entwickleroptionen › Apps unbekannter Herkunft* erlauben
+3. In Downloader den APK-Link von oben eingeben → installieren
+
+Die APK ist mit einem festen Schlüssel (`app/nova.keystore`) signiert, damit Updates ohne Deinstallation
+drüberinstalliert werden können.
 
 ## Technik
-- minSdk 22 (läuft auch auf älteren Fire TV Sticks), targetSdk 34
-- Media3 1.5.1 (ExoPlayer + HLS + UI), OkHttp, Coil
-- Daten lokal (SharedPreferences), keine Cloud, kein Tracking
+- minSdk 22 (auch ältere Fire TV Sticks), targetSdk 34
+- Media3 1.5.1, OkHttp, Coil, ZXing (QR-Code)
+- Daten bleiben lokal auf dem Gerät, keine Cloud, kein Tracking
 
 Hinweis: Die App ist ein reiner Player – Inhalte kommen ausschließlich aus den Playlists, die du selbst einträgst.

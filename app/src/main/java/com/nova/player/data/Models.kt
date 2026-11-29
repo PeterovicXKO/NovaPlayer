@@ -20,6 +20,14 @@ data class Playlist(
     val password: String = ""
 ) {
     val isXtream: Boolean get() = type == TYPE_XTREAM
+    val isLocalFile: Boolean get() = url.startsWith("file:")
+
+    /** Kurzbeschreibung ohne Passwort (für Listen und das Web-Panel). */
+    fun summary(): String = when {
+        isXtream -> "Xtream Codes · $server · $username"
+        isLocalFile -> "M3U · hochgeladene Datei"
+        else -> "M3U · " + url.substringBefore('?')
+    }
 
     fun toJson(): JSONObject = JSONObject()
         .put("id", id).put("name", name).put("type", type).put("url", url)
@@ -43,6 +51,10 @@ data class Playlist(
 
 data class Category(val id: String, val name: String)
 
+/**
+ * Ein Eintrag im Katalog. Bei Xtream ist [url] null und wird erst beim Abspielen
+ * aus Server + Zugangsdaten gebaut – das spart bei großen Listen viel Speicher.
+ */
 data class StreamItem(
     val id: String,
     val name: String,
@@ -53,19 +65,13 @@ data class StreamItem(
     val epgId: String? = null,
     val rating: String? = null,
     val year: String? = null,
-    val streamId: String? = null
+    val streamId: String? = null,
+    val ext: String? = null
 ) {
-    val key: String get() = "${type.name}|$id"
-
-    fun toPlayItem() = PlayItem(
-        key = key,
-        title = name,
-        url = url ?: "",
-        logo = logo,
-        live = type == ContentType.LIVE,
-        streamId = streamId
-    )
+    val key: String get() = type.name + "|" + id
 }
+
+class Catalog(val categories: List<Category>, val items: List<StreamItem>, val savedAt: Long)
 
 data class PlayItem(
     val key: String,

@@ -1,11 +1,15 @@
 package com.nova.player.data
 
 import android.util.Base64
+import android.util.JsonReader
+import android.util.JsonToken
 import okhttp3.OkHttpClient
 import okhttp3.Request
+import okhttp3.Response
 import org.json.JSONArray
 import org.json.JSONException
 import org.json.JSONObject
+import java.io.EOFException
 import java.io.IOException
 import java.net.URLEncoder
 
@@ -13,26 +17,41 @@ class XtreamApi(
     private val http: OkHttpClient,
     server: String,
     private val user: String,
-    private val pass: String,
-    private val liveExt: String
+    private val pass: String
 ) {
-    val base: String = server.trim().trimEnd('/').let {
-        if (it.startsWith("http://") || it.startsWith("https://")) it else "http://$it"
+    val base: String = normalize(server)
+
+    companion object {
+        fun normalize(server: String): String = server.trim().trimEnd('/').let {
+            if (it.startsWith("http://", true) || it.startsWith("https://", true)) it else "http://$it"
+        }
+
+        private val CATEGORY_KEYS = setOf("category_id", "category_name")
+        private val STREAM_KEYS = setOf(
+            "name", "category_id", "stream_id", "series_id", "stream_icon", "cover",
+            "epg_channel_id", "container_extension", "rating", "year", "releaseDate", "release_date"
+        )
     }
 
     private fun enc(s: String) = URLEncoder.encode(s, "UTF-8")
 
-    private fun get(action: String?, extra: String = ""): String {
-        val sb = StringBuilder("$base/player_api.php?username=")
+    private fun call(action: String?, extra: String = ""): Response {
+        val sb = StringBuilder(base).append("/player_api.php?username=")
             .append(enc(user)).append("&password=").append(enc(pass))
         if (action != null) sb.append("&action=").append(action)
         sb.append(extra)
         val req = Request.Builder().url(sb.toString()).header("User-Agent", Net.UA).build()
-        http.newCall(req).execute().use { r ->
-            if (!r.isSuccessful) throw IOException("Server antwortet mit HTTP ${r.code}")
-            return r.body?.string() ?: ""
+        val r = http.newCall(req).execute()
+        if (!r.isSuccessful) {
+            val code = r.code
+            r.close()
+            throw IOException("Server antwortet mit HTTP $code")
         }
+        return r
     }
+
+    private fun text(action: String?, extra: String = ""): String =
+        call(action, extra).use { it.body?.string() ?: "" }
 
     private fun obj(text: String): JSONObject = try {
         JSONObject(text)
@@ -40,16 +59,73 @@ class XtreamApi(
         throw IOException("Ungültige Serverantwort")
     }
 
-    private fun array(text: String): JSONArray {
-        val t = text.trim()
-        return if (t.startsWith("[")) JSONArray(t) else JSONArray()
-    }
-
     fun account(): AccountInfo {
-        val o = obj(get(null))
+        val o = obj(text(null))
         val u = o.optJSONObject("user_info") ?: throw IOException("Login fehlgeschlagen")
         if (u.optInt("auth", 1) == 0) throw IOException("Benutzername oder Passwort falsch")
         return AccountInfo(u.str("status"), u.str("exp_date")?.toLongOrNull(), u.str("max_connections"))
+    }
+
+    // ------------------------------------------------------------ große Listen: gestreamt lesen
+
+    /**
+     * Liest ein JSON-Array von Objekten Stück für Stück direkt aus dem Netzwerk-Stream.
+     * Die Antwort (bei großen Anbietern 30 MB und mehr) liegt dadurch nie komplett im Speicher.
+     */
+    private fun forEachObject(
+        reader: JsonReader,
+        wanted: Set<String>,
+        m: HashMap<String, String>,
+        block: () -> Unit
+    ) {
+        val first = try {
+            reader.peek()
+        } catch (e: EOFException) {
+            return
+        }
+        when (first) {
+            JsonToken.BEGIN_ARRAY -> {
+                reader.beginArray()
+                while (reader.hasNext()) {
+                    if (reader.peek() == JsonToken.BEGIN_OBJECT) {
+                        readFlat(reader, wanted, m)
+                        block()
+                    } else reader.skipValue()
+                }
+                reader.endArray()
+            }
+            // manche Panels liefern {"1":{…},"2":{…}} statt eines Arrays
+            JsonToken.BEGIN_OBJECT -> {
+                reader.beginObject()
+                while (reader.hasNext()) {
+                    reader.nextName()
+                    if (reader.peek() == JsonToken.BEGIN_OBJECT) {
+                        readFlat(reader, wanted, m)
+                        block()
+                    } else reader.skipValue()
+                }
+                reader.endObject()
+            }
+            else -> reader.skipValue()
+        }
+    }
+
+    private fun readFlat(reader: JsonReader, wanted: Set<String>, m: HashMap<String, String>) {
+        m.clear()
+        reader.beginObject()
+        while (reader.hasNext()) {
+            val k = reader.nextName()
+            if (wanted.contains(k)) {
+                when (reader.peek()) {
+                    JsonToken.STRING, JsonToken.NUMBER -> {
+                        val v = reader.nextString().trim()
+                        if (v.isNotEmpty() && v != "null") m[k] = v
+                    }
+                    else -> reader.skipValue()
+                }
+            } else reader.skipValue()
+        }
+        reader.endObject()
     }
 
     fun categories(type: ContentType): List<Category> {
@@ -58,11 +134,15 @@ class XtreamApi(
             ContentType.MOVIE -> "get_vod_categories"
             ContentType.SERIES -> "get_series_categories"
         }
-        val arr = array(get(action))
-        val out = ArrayList<Category>(arr.length())
-        for (i in 0 until arr.length()) {
-            val o = arr.optJSONObject(i) ?: continue
-            out += Category(o.str("category_id") ?: "", o.str("category_name") ?: "Ohne Name")
+        val out = ArrayList<Category>()
+        val m = HashMap<String, String>()
+        call(action).use { r ->
+            val body = r.body ?: return out
+            val reader = JsonReader(body.charStream())
+            reader.isLenient = true
+            forEachObject(reader, CATEGORY_KEYS, m) {
+                out.add(Category(m["category_id"] ?: "", m["category_name"] ?: "Ohne Name"))
+            }
         }
         return out
     }
@@ -73,44 +153,59 @@ class XtreamApi(
             ContentType.MOVIE -> "get_vod_streams"
             ContentType.SERIES -> "get_series"
         }
-        val arr = array(get(action))
-        val out = ArrayList<StreamItem>(arr.length())
-        for (i in 0 until arr.length()) {
-            val o = arr.optJSONObject(i) ?: continue
-            val name = o.str("name") ?: ""
-            val cat = o.str("category_id") ?: ""
-            when (type) {
-                ContentType.LIVE -> {
-                    val id = o.str("stream_id") ?: continue
-                    out += StreamItem(
-                        id, name, o.str("stream_icon"), "$base/live/$user/$pass/$id.$liveExt", cat, type,
-                        epgId = o.str("epg_channel_id"), streamId = id
-                    )
-                }
-                ContentType.MOVIE -> {
-                    val id = o.str("stream_id") ?: continue
-                    val ext = o.str("container_extension") ?: "mp4"
-                    out += StreamItem(
-                        id, name, o.str("stream_icon"), "$base/movie/$user/$pass/$id.$ext", cat, type,
-                        rating = o.str("rating"), year = o.str("year"), streamId = id
-                    )
-                }
-                ContentType.SERIES -> {
-                    val id = o.str("series_id") ?: continue
-                    out += StreamItem(
-                        id, name, o.str("cover"), null, cat, type,
-                        rating = o.str("rating"),
-                        year = (o.str("releaseDate") ?: o.str("release_date"))?.take(4),
-                        streamId = id
-                    )
+        val out = ArrayList<StreamItem>(2048)
+        val catPool = HashMap<String, String>()
+        val m = HashMap<String, String>(16)
+        call(action).use { r ->
+            val body = r.body ?: return out
+            val reader = JsonReader(body.charStream())
+            reader.isLenient = true
+            forEachObject(reader, STREAM_KEYS, m) {
+                val name = m["name"] ?: ""
+                val rawCat = m["category_id"] ?: ""
+                val cat = catPool.getOrPut(rawCat) { rawCat }
+                when (type) {
+                    ContentType.LIVE -> {
+                        val id = m["stream_id"]
+                        if (id != null) out.add(
+                            StreamItem(id, name, m["stream_icon"], null, cat, type, epgId = m["epg_channel_id"], streamId = id)
+                        )
+                    }
+                    ContentType.MOVIE -> {
+                        val id = m["stream_id"]
+                        if (id != null) out.add(
+                            StreamItem(
+                                id, name, m["stream_icon"], null, cat, type,
+                                rating = m["rating"], year = m["year"], streamId = id,
+                                ext = m["container_extension"]
+                            )
+                        )
+                    }
+                    ContentType.SERIES -> {
+                        val id = m["series_id"]
+                        if (id != null) out.add(
+                            StreamItem(
+                                id, name, m["cover"], null, cat, type,
+                                rating = m["rating"],
+                                year = (m["releaseDate"] ?: m["release_date"] ?: m["year"])?.take(4),
+                                streamId = id
+                            )
+                        )
+                    }
                 }
             }
         }
+        out.trimToSize()
         return out
     }
 
+    // ------------------------------------------------------------ kleine Antworten
+
+    fun liveUrl(id: String, format: String) = "$base/live/$user/$pass/$id.$format"
+    fun movieUrl(id: String, ext: String?) = "$base/movie/$user/$pass/$id.${ext ?: "mp4"}"
+
     fun vodInfo(vodId: String): VodInfo {
-        val o = obj(get("get_vod_info", "&vod_id=$vodId"))
+        val o = obj(text("get_vod_info", "&vod_id=$vodId"))
         val info = o.opt("info") as? JSONObject ?: JSONObject()
         return VodInfo(
             plot = info.str("plot") ?: info.str("description"),
@@ -125,7 +220,7 @@ class XtreamApi(
     }
 
     fun seriesInfo(seriesId: String): SeriesInfo {
-        val o = obj(get("get_series_info", "&series_id=$seriesId"))
+        val o = obj(text("get_series_info", "&series_id=$seriesId"))
         val info = o.opt("info") as? JSONObject ?: JSONObject()
         val seasons = sortedMapOf<Int, MutableList<Episode>>()
 
@@ -183,7 +278,7 @@ class XtreamApi(
     }
 
     fun shortEpg(streamId: String, limit: Int = 4): List<EpgEntry> {
-        val o = obj(get("get_short_epg", "&stream_id=$streamId&limit=$limit"))
+        val o = obj(text("get_short_epg", "&stream_id=$streamId&limit=$limit"))
         val arr = o.optJSONArray("epg_listings") ?: return emptyList()
         val out = ArrayList<EpgEntry>()
         for (i in 0 until arr.length()) {

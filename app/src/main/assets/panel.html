@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nova Player – Web-Panel</title>
+<style>
+  :root {
+    --bg: #060912; --card: #0f1626; --line: #1e2a44; --text: #f1f5f9; --muted: #8b97ad;
+    --cyan: #22d3ee; --violet: #8b5cf6; --red: #f87171; --green: #34d399;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; min-height: 100vh; color: var(--text);
+    font: 16px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    background:
+      radial-gradient(900px 500px at 10% -10%, rgba(34,211,238,.18), transparent 60%),
+      radial-gradient(800px 500px at 100% 0%, rgba(139,92,246,.20), transparent 60%),
+      var(--bg);
+    background-attachment: fixed;
+  }
+  main { max-width: 720px; margin: 0 auto; padding: 28px 18px 60px; }
+  header { display: flex; align-items: center; gap: 14px; margin-bottom: 26px; }
+  .logo {
+    width: 46px; height: 46px; border-radius: 14px; flex: none;
+    background: linear-gradient(135deg, var(--cyan), var(--violet));
+    display: grid; place-items: center;
+  }
+  .logo::after { content: ""; border-left: 15px solid #fff; border-top: 9px solid transparent; border-bottom: 9px solid transparent; margin-left: 4px; }
+  h1 { font-size: 22px; margin: 0; letter-spacing: .04em; }
+  h1 span { color: var(--cyan); }
+  .sub { color: var(--muted); font-size: 14px; }
+  h2 { font-size: 17px; margin: 0 0 14px; }
+  .card { background: rgba(15,22,38,.86); border: 1px solid var(--line); border-radius: 18px; padding: 20px; margin-bottom: 18px; }
+  label { display: block; font-size: 13px; color: var(--muted); margin: 14px 0 6px; }
+  input[type=text], input[type=password], input[type=url], input[type=tel] {
+    width: 100%; padding: 13px 14px; border-radius: 12px; border: 1px solid var(--line);
+    background: #0a101c; color: var(--text); font-size: 16px; outline: none;
+  }
+  input:focus { border-color: var(--cyan); box-shadow: 0 0 0 3px rgba(34,211,238,.18); }
+  input[type=file] { width: 100%; color: var(--muted); padding: 10px 0; }
+  button {
+    font: inherit; font-weight: 600; cursor: pointer; border: 0; border-radius: 12px; padding: 13px 18px;
+    color: #04121a; background: linear-gradient(135deg, var(--cyan), var(--violet));
+  }
+  button:disabled { opacity: .55; cursor: wait; }
+  button.ghost { background: transparent; color: var(--text); border: 1px solid var(--line); font-weight: 500; padding: 9px 12px; font-size: 14px; }
+  button.danger { color: var(--red); }
+  .row { display: flex; gap: 10px; flex-wrap: wrap; }
+  .tabs { display: flex; gap: 6px; background: #0a101c; padding: 5px; border-radius: 14px; border: 1px solid var(--line); }
+  .tabs button { flex: 1; background: transparent; color: var(--muted); padding: 10px 6px; font-size: 14px; }
+  .tabs button.on { background: var(--line); color: var(--text); }
+  .pl { display: flex; align-items: center; gap: 12px; padding: 14px 0; border-top: 1px solid var(--line); }
+  .pl:first-of-type { border-top: 0; padding-top: 0; }
+  .pl .meta { flex: 1; min-width: 0; }
+  .pl .name { font-weight: 600; }
+  .pl .info { color: var(--muted); font-size: 13px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .badge { font-size: 11px; font-weight: 700; letter-spacing: .08em; color: var(--green); border: 1px solid rgba(52,211,153,.4); border-radius: 999px; padding: 3px 9px; }
+  .empty { color: var(--muted); }
+  .code { font-size: 28px; letter-spacing: .35em; text-align: center; }
+  #toast {
+    position: fixed; left: 50%; bottom: 22px; transform: translateX(-50%); max-width: 92vw;
+    background: #111a2e; border: 1px solid var(--line); border-radius: 12px; padding: 12px 16px;
+    display: none; box-shadow: 0 10px 40px rgba(0,0,0,.5);
+  }
+  #toast.err { border-color: var(--red); color: #fecaca; }
+  pre { white-space: pre-wrap; word-break: break-word; font-size: 12px; color: #cbd5e1; background: #0a101c; border-radius: 12px; padding: 12px; max-height: 320px; overflow: auto; }
+  .hide { display: none; }
+  .mt { margin-top: 18px; }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <div class="logo"></div>
+    <div>
+      <h1><span>NOVA</span> PLAYER</h1>
+      <div class="sub" id="device">Web-Panel</div>
+    </div>
+  </header>
+
+  <!-- Anmeldung -->
+  <section class="card" id="login">
+    <h2>Mit dem Fernseher verbinden</h2>
+    <div class="sub">Gib den sechsstelligen Geräte-Code ein, der in der App unter „Playlists“ angezeigt wird.</div>
+    <form id="loginForm">
+      <label for="pin">Geräte-Code</label>
+      <input class="code" id="pin" type="tel" inputmode="numeric" maxlength="7" autocomplete="off" placeholder="000000">
+      <div class="mt"><button type="submit" style="width:100%">Verbinden</button></div>
+    </form>
+  </section>
+
+  <div id="app" class="hide">
+    <section class="card">
+      <h2>Deine Playlists</h2>
+      <div id="list"></div>
+    </section>
+
+    <section class="card">
+      <h2>Playlist hinzufügen</h2>
+      <div class="tabs">
+        <button type="button" data-tab="m3u" class="on">M3U-Link</button>
+        <button type="button" data-tab="xtream">Xtream Codes</button>
+        <button type="button" data-tab="file">Datei</button>
+      </div>
+
+      <form id="addForm">
+        <label for="name">Name (optional)</label>
+        <input id="name" type="text" placeholder="z. B. Wohnzimmer" autocomplete="off">
+
+        <div data-pane="m3u">
+          <label for="url">Playlist-Adresse (M3U / M3U8)</label>
+          <input id="url" type="url" placeholder="http://anbieter.tv/get.php?username=…&amp;password=…&amp;type=m3u_plus" autocomplete="off" autocapitalize="off">
+        </div>
+
+        <div data-pane="xtream" class="hide">
+          <label for="server">Server-Adresse</label>
+          <input id="server" type="url" placeholder="http://anbieter.tv:8080" autocomplete="off" autocapitalize="off">
+          <label for="username">Benutzername</label>
+          <input id="username" type="text" autocomplete="off" autocapitalize="off">
+          <label for="password">Passwort</label>
+          <input id="password" type="text" autocomplete="off" autocapitalize="off">
+        </div>
+
+        <div data-pane="file" class="hide">
+          <label for="file">M3U-Datei von diesem Gerät</label>
+          <input id="file" type="file" accept=".m3u,.m3u8,.txt,audio/x-mpegurl,application/vnd.apple.mpegurl">
+        </div>
+
+        <div class="mt"><button type="submit" id="addBtn" style="width:100%">Auf den Fernseher senden</button></div>
+      </form>
+    </section>
+
+    <section class="card hide" id="crashCard">
+      <h2>Letzter Absturz</h2>
+      <div class="sub">Falls die App abgestürzt ist, steht hier die Ursache. Den Text kannst du kopieren und weitergeben.</div>
+      <pre id="crash"></pre>
+    </section>
+
+    <div class="row">
+      <button class="ghost" id="reloadBtn" type="button">Listen auf dem TV neu laden</button>
+      <button class="ghost" id="logoutBtn" type="button">Abmelden</button>
+    </div>
+  </div>
+</main>
+<div id="toast"></div>
+
+<script>
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  var pin = '';
+  var tab = 'm3u';
+  try { pin = localStorage.getItem('novaPin') || ''; } catch (e) {}
+  var fromUrl = new URLSearchParams(location.search).get('pin');
+  if (fromUrl) pin = fromUrl;
+
+  var toastTimer;
+  function toast(msg, isErr) {
+    var t = $('toast');
+    t.textContent = msg;
+    t.className = isErr ? 'err' : '';
+    t.style.display = 'block';
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { t.style.display = 'none'; }, isErr ? 6000 : 3000);
+  }
+
+  function api(path, opts) {
+    opts = opts || {};
+    opts.headers = Object.assign({ 'X-Pin': pin }, opts.headers || {});
+    return fetch(path, opts).then(function (r) {
+      return r.json().catch(function () { return { ok: false, error: 'Unerwartete Antwort vom Fernseher' }; })
+        .then(function (j) { j.status = r.status; return j; });
+    });
+  }
+
+  function post(path, data) {
+    return api(path, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/x-www-form-urlencoded;charset=UTF-8' },
+      body: new URLSearchParams(data).toString()
+    });
+  }
+
+  function esc(s) {
+    return String(s).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+
+  function render(state) {
+    $('device').textContent = 'Verbunden mit ' + (state.device || 'Fire TV') + ' · Version ' + (state.version || '');
+    var list = $('list');
+    if (!state.playlists.length) {
+      list.innerHTML = '<div class="empty">Noch keine Playlist. Füge unten deine erste hinzu.</div>';
+    } else {
+      list.innerHTML = state.playlists.map(function (p) {
+        return '<div class="pl"><div class="meta"><div class="name">' + esc(p.name) + '</div>' +
+          '<div class="info">' + esc(p.info) + '</div></div>' +
+          (p.active ? '<span class="badge">AKTIV</span>'
+                    : '<button class="ghost" data-act="activate" data-id="' + esc(p.id) + '">Aktivieren</button>') +
+          '<button class="ghost danger" data-act="delete" data-id="' + esc(p.id) + '" data-name="' + esc(p.name) + '">Löschen</button></div>';
+      }).join('');
+    }
+    $('crashCard').classList.toggle('hide', !state.hasCrash);
+    if (state.hasCrash) {
+      api('/api/crash').then(function (j) { $('crash').textContent = j.text || ''; });
+    }
+  }
+
+  function show(loggedIn) {
+    $('login').classList.toggle('hide', loggedIn);
+    $('app').classList.toggle('hide', !loggedIn);
+  }
+
+  function load(silent) {
+    return api('/api/state').then(function (j) {
+      if (j.ok) {
+        try { localStorage.setItem('novaPin', pin); } catch (e) {}
+        $('toast').style.display = 'none';
+        show(true);
+        render(j);
+      } else {
+        show(false);
+        if (!silent) toast(j.error || 'Verbindung fehlgeschlagen', true);
+      }
+    }).catch(function () {
+      show(false);
+      if (!silent) toast('Der Fernseher ist nicht erreichbar. Läuft die App und bist du im selben WLAN?', true);
+    });
+  }
+
+  $('loginForm').addEventListener('submit', function (e) {
+    e.preventDefault();
+    pin = $('pin').value.replace(/\D/g, '');
+    load(false);
+  });
+
+  document.querySelectorAll('.tabs button').forEach(function (b) {
+    b.addEventListener('click', function () {
+      tab = b.getAttribute('data-tab');
+      document.querySelectorAll('.tabs button').forEach(function (x) { x.classList.toggle('on', x === b); });
+      document.querySelectorAll('[data-pane]').forEach(function (p) {
+        p.classList.toggle('hide', p.getAttribute('data-pane') !== tab);
+      });
+    });
+  });
+
+  $('addForm').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var btn = $('addBtn');
+    var name = $('name').value.trim();
+    var req;
+    if (tab === 'm3u') {
+      if (!$('url').value.trim()) return toast('Bitte eine Playlist-Adresse eingeben', true);
+      req = post('/api/add', { type: 'm3u', name: name, url: $('url').value.trim() });
+    } else if (tab === 'xtream') {
+      req = post('/api/add', {
+        type: 'xtream', name: name, server: $('server').value.trim(),
+        username: $('username').value.trim(), password: $('password').value.trim()
+      });
+    } else {
+      var f = $('file').files[0];
+      if (!f) return toast('Bitte eine Datei auswählen', true);
+      req = api('/api/upload?name=' + encodeURIComponent(name || f.name.replace(/\.[^.]+$/, '')), {
+        method: 'POST', headers: { 'Content-Type': 'application/octet-stream' }, body: f
+      });
+    }
+    btn.disabled = true;
+    btn.textContent = 'Wird gesendet …';
+    req.then(function (j) {
+      if (j.ok) {
+        toast('Playlist gespeichert – der Fernseher lädt sie jetzt.');
+        ['name', 'url', 'server', 'username', 'password', 'file'].forEach(function (id) { $(id).value = ''; });
+        render(j);
+      } else toast(j.error || 'Speichern fehlgeschlagen', true);
+    }).catch(function () {
+      toast('Der Fernseher ist nicht erreichbar.', true);
+    }).then(function () {
+      btn.disabled = false;
+      btn.textContent = 'Auf den Fernseher senden';
+    });
+  });
+
+  $('list').addEventListener('click', function (e) {
+    var b = e.target.closest('button[data-act]');
+    if (!b) return;
+    var act = b.getAttribute('data-act');
+    if (act === 'delete' && !confirm('„' + b.getAttribute('data-name') + '“ wirklich löschen?')) return;
+    post('/api/' + act, { id: b.getAttribute('data-id') }).then(function (j) {
+      if (j.ok) { render(j); toast(act === 'delete' ? 'Playlist gelöscht' : 'Playlist aktiviert'); }
+      else toast(j.error || 'Fehlgeschlagen', true);
+    });
+  });
+
+  $('reloadBtn').addEventListener('click', function () {
+    post('/api/reload', {}).then(function (j) { toast(j.ok ? 'Der Fernseher lädt die Listen neu.' : (j.error || 'Fehlgeschlagen'), !j.ok); });
+  });
+
+  $('logoutBtn').addEventListener('click', function () {
+    pin = '';
+    try { localStorage.removeItem('novaPin'); } catch (e) {}
+    show(false);
+  });
+
+  fetch('/api/info').then(function (r) { return r.json(); }).then(function (j) {
+    if (j.device) $('device').textContent = 'Web-Panel für ' + j.device;
+  }).catch(function () {});
+
+  if (pin) { $('pin').value = pin; load(true); }
+})();
+</script>
+</body>
+</html>

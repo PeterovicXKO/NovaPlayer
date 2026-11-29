@@ -5,42 +5,42 @@
     android:layout_height="match_parent"
     android:background="@drawable/bg_app"
     android:orientation="horizontal"
-    android:padding="24dp">
+    android:padding="20dp">
 
     <!-- Kategorien -->
     <LinearLayout
-        android:layout_width="270dp"
+        android:layout_width="216dp"
         android:layout_height="match_parent"
         android:background="@drawable/bg_panel"
         android:orientation="vertical"
-        android:padding="12dp">
+        android:padding="10dp">
 
         <TextView
             android:id="@+id/title"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
+            android:fontFamily="sans-serif-medium"
             android:paddingStart="6dp"
-            android:paddingBottom="6dp"
+            android:paddingTop="2dp"
             android:textColor="@color/text_primary"
-            android:textSize="24sp"
-            android:textStyle="bold" />
+            android:textSize="21sp" />
 
         <EditText
             android:id="@+id/search"
             style="@style/NovaInput"
-            android:layout_marginTop="4dp"
+            android:layout_marginTop="8dp"
             android:drawableStart="@drawable/ic_search"
             android:drawablePadding="8dp"
             android:hint="Suchen …"
             android:imeOptions="actionSearch"
-            android:padding="10dp"
-            android:textSize="15sp" />
+            android:padding="9dp"
+            android:textSize="14sp" />
 
         <androidx.recyclerview.widget.RecyclerView
             android:id="@+id/categories"
             android:layout_width="match_parent"
             android:layout_height="0dp"
-            android:layout_marginTop="10dp"
+            android:layout_marginTop="8dp"
             android:layout_weight="1"
             android:scrollbars="none" />
     </LinearLayout>
@@ -49,8 +49,9 @@
     <LinearLayout
         android:layout_width="0dp"
         android:layout_height="match_parent"
-        android:layout_marginStart="16dp"
+        android:layout_marginStart="14dp"
         android:layout_weight="1"
+        android:clipChildren="false"
         android:orientation="vertical">
 
         <TextView
@@ -58,15 +59,16 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:paddingStart="6dp"
-            android:paddingBottom="8dp"
+            android:paddingBottom="6dp"
             android:singleLine="true"
-            android:textColor="@color/text_primary"
-            android:textSize="18sp" />
+            android:textColor="@color/text_secondary"
+            android:textSize="14sp" />
 
         <FrameLayout
             android:layout_width="match_parent"
             android:layout_height="0dp"
-            android:layout_weight="1">
+            android:layout_weight="1"
+            android:clipChildren="false">
 
             <androidx.recyclerview.widget.RecyclerView
                 android:id="@+id/content"
@@ -74,15 +76,33 @@
                 android:layout_height="match_parent"
                 android:clipChildren="false"
                 android:clipToPadding="false"
-                android:padding="6dp"
+                android:paddingStart="2dp"
+                android:paddingTop="4dp"
+                android:paddingEnd="2dp"
+                android:paddingBottom="12dp"
                 android:scrollbars="none" />
 
-            <ProgressBar
+            <LinearLayout
                 android:id="@+id/loading"
-                android:layout_width="56dp"
-                android:layout_height="56dp"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
                 android:layout_gravity="center"
-                android:indeterminateTint="@color/accent" />
+                android:gravity="center"
+                android:orientation="vertical">
+
+                <ProgressBar
+                    android:layout_width="44dp"
+                    android:layout_height="44dp"
+                    android:indeterminateTint="@color/accent" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="10dp"
+                    android:text="Liste wird geladen …"
+                    android:textColor="@color/text_secondary"
+                    android:textSize="14sp" />
+            </LinearLayout>
 
             <TextView
                 android:id="@+id/empty"
@@ -90,8 +110,9 @@
                 android:layout_height="wrap_content"
                 android:layout_gravity="center"
                 android:gravity="center"
+                android:lineSpacingExtra="4dp"
                 android:textColor="@color/text_secondary"
-                android:textSize="16sp"
+                android:textSize="15sp"
                 android:visibility="gone" />
         </FrameLayout>
     </LinearLayout>
@@ -99,16 +120,17 @@
     <!-- Vorschau (nur Live) -->
     <LinearLayout
         android:id="@+id/previewPanel"
-        android:layout_width="400dp"
+        android:layout_width="336dp"
         android:layout_height="match_parent"
-        android:layout_marginStart="16dp"
+        android:layout_marginStart="14dp"
         android:background="@drawable/bg_panel"
         android:orientation="vertical"
-        android:padding="12dp">
+        android:padding="10dp">
 
         <FrameLayout
+            android:id="@+id/previewFrame"
             android:layout_width="match_parent"
-            android:layout_height="211dp"
+            android:layout_height="178dp"
             android:background="@drawable/bg_preview">
 
             <androidx.media3.ui.PlayerView
@@ -117,7 +139,7 @@
                 android:layout_height="match_parent"
                 android:focusable="false"
                 app:resize_mode="fit"
-                app:show_buffering="when_playing"
+                app:show_buffering="never"
                 app:use_controller="false" />
 
             <TextView
@@ -127,20 +149,20 @@
                 android:layout_gravity="center"
                 android:text="OK drücken für Vorschau"
                 android:textColor="@color/text_secondary"
-                android:textSize="14sp" />
+                android:textSize="13sp" />
         </FrameLayout>
 
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="14dp"
+            android:layout_marginTop="12dp"
             android:gravity="center_vertical"
             android:orientation="horizontal">
 
             <ImageView
                 android:id="@+id/previewLogo"
-                android:layout_width="64dp"
-                android:layout_height="48dp"
+                android:layout_width="54dp"
+                android:layout_height="40dp"
                 android:background="@drawable/bg_logo"
                 android:padding="4dp"
                 android:scaleType="fitCenter" />
@@ -149,29 +171,52 @@
                 android:id="@+id/previewTitle"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
-                android:layout_marginStart="12dp"
+                android:layout_marginStart="10dp"
                 android:layout_weight="1"
+                android:fontFamily="sans-serif-medium"
                 android:maxLines="2"
                 android:textColor="@color/text_primary"
-                android:textSize="19sp"
-                android:textStyle="bold" />
+                android:textSize="17sp" />
         </LinearLayout>
+
+        <TextView
+            style="@style/Eyebrow"
+            android:layout_marginTop="14dp"
+            android:text="JETZT" />
+
+        <TextView
+            android:id="@+id/previewNow"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="2dp"
+            android:maxLines="2"
+            android:textColor="@color/text_primary"
+            android:textSize="14sp" />
+
+        <ProgressBar
+            android:id="@+id/previewProgress"
+            style="@android:style/Widget.ProgressBar.Horizontal"
+            android:layout_width="match_parent"
+            android:layout_height="4dp"
+            android:layout_marginTop="6dp"
+            android:progressDrawable="@drawable/progress_epg"
+            android:visibility="gone" />
 
         <TextView
             android:id="@+id/previewEpg"
             android:layout_width="match_parent"
             android:layout_height="0dp"
-            android:layout_marginTop="14dp"
+            android:layout_marginTop="10dp"
             android:layout_weight="1"
-            android:lineSpacingExtra="8dp"
-            android:textColor="#DDFFFFFF"
-            android:textSize="14sp" />
+            android:lineSpacingExtra="6dp"
+            android:textColor="@color/text_secondary"
+            android:textSize="13sp" />
 
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="OK = Vorschau  ·  OK erneut = Vollbild\nOK lange drücken = Favorit"
-            android:textColor="@color/text_secondary"
-            android:textSize="12sp" />
+            android:text="OK = Vorschau  ·  nochmal OK = Vollbild\nOK lange drücken = Favorit"
+            android:textColor="#998B97AD"
+            android:textSize="11sp" />
     </LinearLayout>
 </LinearLayout>

@@ -98,7 +98,6 @@ class ChannelAdapter(
         h.number.text = (position + 1).toString()
         h.name.text = item.name
         h.logo.load(item.logo) {
-            crossfade(true)
             placeholder(R.drawable.ph_logo)
             error(R.drawable.ph_logo)
             fallback(R.drawable.ph_logo)
@@ -112,7 +111,7 @@ class ChannelAdapter(
 
     class VH(v: View) : RecyclerView.ViewHolder(v) {
         val number: TextView = v.findViewById(R.id.number)
-        val logo: ImageView = v.findViewById(R.id.logo)
+        val logo: ImageView = v.findViewById<ImageView>(R.id.logo).also { it.rounded(8f) }
         val name: TextView = v.findViewById(R.id.name)
         val playing: ImageView = v.findViewById(R.id.playing)
         val fav: ImageView = v.findViewById(R.id.fav)
@@ -141,7 +140,6 @@ class PosterAdapter(
         val item = items[position]
         h.title.text = item.name
         h.poster.load(item.logo) {
-            crossfade(true)
             placeholder(R.drawable.ph_poster)
             error(R.drawable.ph_poster)
             fallback(R.drawable.ph_poster)
@@ -152,11 +150,14 @@ class PosterAdapter(
         h.fav.visible(favorites.contains(item.key))
         h.card.setOnClickListener { onClick(item, h.bindingAdapterPosition) }
         h.card.setOnLongClickListener { onLong(item, h.bindingAdapterPosition); true }
-        h.card.setOnFocusChangeListener { v, has -> v.animateFocus(has, 1.08f) }
+        h.card.setOnFocusChangeListener { v, has ->
+            v.animateFocus(has, 1.08f)
+            h.itemView.translationZ = if (has) 8f else 0f   // fokussierte Karte liegt über den Nachbarn
+        }
     }
 
     class VH(v: View) : RecyclerView.ViewHolder(v) {
-        val card: View = v.findViewById(R.id.card)
+        val card: View = v.findViewById<View>(R.id.card).also { it.rounded(10f) }
         val poster: ImageView = v.findViewById(R.id.poster)
         val title: TextView = v.findViewById(R.id.title)
         val rating: TextView = v.findViewById(R.id.rating)
@@ -222,7 +223,6 @@ class EpisodeAdapter(
         if (!e.plot.isNullOrBlank()) parts += e.plot
         h.sub.text = parts.joinToString("  ·  ")
         h.thumb.load(e.image) {
-            crossfade(true)
             placeholder(R.drawable.ph_logo)
             error(R.drawable.ph_logo)
             fallback(R.drawable.ph_logo)
@@ -231,7 +231,7 @@ class EpisodeAdapter(
     }
 
     class VH(v: View) : RecyclerView.ViewHolder(v) {
-        val thumb: ImageView = v.findViewById(R.id.thumb)
+        val thumb: ImageView = v.findViewById<ImageView>(R.id.thumb).also { it.rounded(8f) }
         val title: TextView = v.findViewById(R.id.title)
         val sub: TextView = v.findViewById(R.id.sub)
     }
@@ -257,7 +257,7 @@ class PlaylistAdapter(
     override fun onBindViewHolder(h: VH, position: Int) {
         val p = items[position]
         h.name.text = p.name
-        h.sub.text = if (p.isXtream) "Xtream Codes · ${p.server} · ${p.username}" else "M3U · ${p.url}"
+        h.sub.text = p.summary()
         h.active.visible(p.id == activeId)
         h.itemView.setOnClickListener { onClick(p) }
         h.itemView.setOnLongClickListener { onLong(p); true }
