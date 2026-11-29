@@ -2,16 +2,35 @@ name: Build APK
 
 on:
   push:
+    branches: [main]
   workflow_dispatch:
 
 permissions:
   contents: write
 
+concurrency:
+  group: build
+  cancel-in-progress: false
+
 jobs:
   build:
     runs-on: ubuntu-latest
+    timeout-minutes: 50
     steps:
       - uses: actions/checkout@v4
+
+      # Ein hochgeladenes Paket "update.tar.gz" wird entpackt und als normaler Quellcode eingecheckt.
+      - name: Quellcode-Paket einspielen
+        run: |
+          if [ -f update.tar.gz ]; then
+            tar xzf update.tar.gz
+            rm -f update.tar.gz
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add -A
+            git commit -q -m "Quellcode aus Update-Paket einspielen"
+            git push origin HEAD:main
+          fi
 
       - uses: actions/setup-java@v4
         with:
@@ -20,23 +39,74 @@ jobs:
 
       - uses: gradle/actions/setup-gradle@v4
 
-      - name: APK bauen
+      - name: Unit-Tests und APK bauen
         run: |
+          mkdir -p ci-out
           chmod +x gradlew
-          ./gradlew assembleRelease --no-daemon --stacktrace
+          set -o pipefail
+          ./gradlew testDebugUnitTest assembleRelease --no-daemon --stacktrace 2>&1 | tee ci-out/build.log
+          cp app/build/outputs/apk/release/app-release.apk NovaPlayer.apk
+          ls -la NovaPlayer.apk
 
-      - name: APK umbenennen
-        run: cp app/build/outputs/apk/release/app-release.apk NovaPlayer.apk
+      - name: Testmedien erzeugen
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg > /dev/null
+          bash ci/make_media.sh ci-media
+
+      - name: KVM aktivieren
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+
+      - name: Test im Android-TV-Emulator
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 30
+          target: android-tv
+          arch: x86
+          profile: tv_1080p
+          ram-size: 2048M
+          heap-size: 192M
+          disable-animations: false
+          emulator-boot-timeout: 900
+          emulator-options: -no-snapshot-save -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none
+          script: bash ci/e2e.sh NovaPlayer.apk
+
+      - name: Testergebnisse ablegen (Branch ci-results)
+        if: always()
+        run: |
+          mkdir -p /tmp/results
+          cp -r ci-out/. /tmp/results/ 2>/dev/null || true
+          if [ -f /tmp/results/build.log ]; then
+            grep -nE "^e: |^w: .*deprecat|error:|FAILED|What went wrong|Caused by|Unresolved|Test.*FAILED" /tmp/results/build.log | head -200 > /tmp/results/build-errors.txt || true
+            tail -c 300000 /tmp/results/build.log > /tmp/results/build-tail.log
+            rm -f /tmp/results/build.log
+          fi
+          mkdir -p /tmp/results/unit-tests
+          cp -r app/build/reports/tests/testDebugUnitTest/. /tmp/results/unit-tests/ 2>/dev/null || true
+          echo "Lauf ${{ github.run_number }} · Commit ${{ github.sha }} · Status ${{ job.status }}" > /tmp/results/RUN.txt
+          cd /tmp/results
+          git init -q -b ci-results
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -q -m "Testergebnisse Lauf ${{ github.run_number }}"
+          git push -q -f "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}" ci-results
 
       - uses: actions/upload-artifact@v4
+        if: always()
         with:
           name: NovaPlayer-APK
-          path: NovaPlayer.apk
+          path: |
+            NovaPlayer.apk
+            ci-out/report.txt
 
       - name: Release veroeffentlichen
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: v1.0.${{ github.run_number }}
-          name: Nova Player 1.0.${{ github.run_number }}
+          tag_name: v1.1.${{ github.run_number }}
+          name: Nova Player 1.1.${{ github.run_number }}
           files: NovaPlayer.apk
           make_latest: true
