@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:paddingStart="24dp"
+    android:paddingTop="8dp"
+    android:paddingEnd="24dp"
+    android:paddingBottom="8dp">
+
+    <EditText
+        android:id="@+id/inputName"
+        style="@style/NovaInput"
+        android:hint="Name (optional)" />
+
+    <EditText
+        android:id="@+id/inputUrl"
+        style="@style/NovaInput"
+        android:hint="http://anbieter.tv/get.php?username=…&amp;password=…&amp;type=m3u_plus"
+        android:inputType="textUri" />
+
+    <EditText
+        android:id="@+id/inputServer"
+        style="@style/NovaInput"
+        android:hint="Server-URL, z. B. http://anbieter.tv:8080"
+        android:inputType="textUri" />
+
+    <EditText
+        android:id="@+id/inputUser"
+        style="@style/NovaInput"
+        android:hint="Benutzername"
+        android:inputType="text" />
+
+    <EditText
+        android:id="@+id/inputPass"
+        style="@style/NovaInput"
+        android:hint="Passwort"
+        android:imeOptions="actionDone"
+        android:inputType="text" />
+</LinearLayout>
